@@ -648,6 +648,41 @@
       }
 
     }
+
+    /* 04 / Daily attendance: styles scoped to the new panel. */
+    .attendance { margin-top: 22px; }
+    .attendance .panel-head { flex-wrap: wrap; }
+    .attendance .att-date { margin: 8px 0 0; }
+    .attendance .att-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .attendance table { min-width: 820px; }
+    .attendance td, .attendance th { text-align: left; vertical-align: middle; }
+    .attendance th:nth-child(1) { width: 7%; }
+    .attendance th:nth-child(3), .attendance th:nth-child(6) { width: 11%; }
+    .attendance th:nth-child(4), .attendance th:nth-child(7) { width: 13%; }
+    .attendance th:nth-child(5), .attendance th:nth-child(8) { width: 9%; }
+    .attendance .att-pending { color: #a05e15; font-size: 13px; }
+    .attendance td:last-child, .attendance th:last-child { text-align: left; }
+    .attendance .att-time { display: block; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .attendance .att-arrival { color: #237b4b; }
+    .attendance .att-method { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .attendance .att-empty { text-align: center; color: var(--muted); padding: 26px 12px; }
+    .attendance .att-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; margin-top: 16px; }
+    .attendance .att-notice { margin: 0 0 12px; }
+    .attendance .att-notice[data-warning="true"] { color: #a05e15; }
+    button.att-photo-link { display: inline; background: transparent; border: 0; padding: 5px 0; color: var(--primary); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+    button.att-photo-link:hover { color: var(--primary-dark); background: transparent; }
+    button.att-photo-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    #attPhotoDialog { width: min(660px, calc(100% - 32px)); max-height: 92vh; padding: 22px; border: 1px solid var(--border); border-radius: 12px; color: var(--text); background: var(--surface); overflow: auto; }
+    #attPhotoDialog::backdrop { background: rgba(20, 19, 23, .65); }
+    #attPhotoDialog h2 { margin: 0; font-size: 19px; }
+    #attPhotoDialog .att-dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    #attPhotoDialog .att-photo-area { background: #171c24; border-radius: 8px; min-height: 120px; display: grid; place-items: center; overflow: hidden; }
+    #attPhotoDialog img { max-width: 100%; max-height: 55vh; object-fit: contain; display: block; }
+    #attPhotoDialog img[hidden] { display: none; }
+    #attPhotoDialog #attPhotoMessage { color: #e2e4e8; padding: 18px; text-align: center; }
+    #attPhotoDialog dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; font-size: 13px; margin: 16px 0 0; }
+    #attPhotoDialog dt { color: var(--muted); }
+    #attPhotoDialog dd { margin: 0; overflow-wrap: anywhere; }
   </style>
 
 </head>
@@ -980,12 +1015,62 @@
 
     </section>
 
+
+    <!-- 04 / Daily attendance (read-only; Google Sheets + local JPEG). -->
+    <section class="panel attendance" aria-labelledby="attTitle">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">04 / CHẤM CÔNG</p>
+          <h2 id="attTitle">Danh sách chấm công hôm nay</h2>
+          <p class="muted att-date" id="attDate">—</p>
+        </div>
+        <div class="att-tools">
+          <span class="muted" id="attCount">—</span>
+          <button type="button" class="secondary" id="attReload" disabled>Tải lại</button>
+        </div>
+      </div>
+      <p class="muted att-notice" id="attNotice" role="status">Kết nối bằng khóa quản trị để tải dữ liệu.</p>
+      <div class="table-wrap">
+        <table aria-label="Danh sách chấm công hôm nay">
+          <thead><tr>
+            <th scope="col">ID</th><th scope="col">Họ tên</th>
+            <th scope="col">Giờ đến</th><th scope="col">Hình thức đến</th><th scope="col">Ảnh đến</th>
+            <th scope="col">Giờ về</th><th scope="col">Hình thức về</th><th scope="col">Ảnh về</th>
+          </tr></thead>
+          <tbody id="attPeople"><tr><td colspan="8" class="att-empty">Chưa tải dữ liệu</td></tr></tbody>
+        </table>
+      </div>
+      <div class="att-foot muted">
+        <span>Nguồn dữ liệu: Google Sheets · Giờ Việt Nam (UTC+7)</span>
+        <span>Ảnh đối chứng: Laptop Server · Tự cập nhật 15 giây</span>
+      </div>
+      <p class="muted" style="margin-bottom:0">Giờ về là lần chấm công cuối đủ điều kiện (cách giờ đến ít nhất 5 phút), mang tính tạm tính trong ngày.</p>
+    </section>
+
   </main>
 
 
   <!-- =========================================
          FOOTER
     ========================================== -->
+
+
+  <dialog id="attPhotoDialog" aria-labelledby="attPhotoTitle">
+    <div class="att-dialog-head">
+      <h2 id="attPhotoTitle">Ảnh đối chứng</h2>
+      <button type="button" class="secondary" id="attPhotoClose">Đóng</button>
+    </div>
+    <div class="att-photo-area">
+      <span id="attPhotoMessage" role="status">Đang tải ảnh...</span>
+      <img id="attPhotoImage" alt="Ảnh đối chứng của lượt chấm công" hidden>
+    </div>
+    <dl>
+      <dt>Mã nhân viên</dt><dd id="attPhotoId">—</dd>
+      <dt>Họ và tên</dt><dd id="attPhotoName">—</dd>
+      <dt>Thời điểm</dt><dd id="attPhotoTime">—</dd>
+      <dt>Phương thức</dt><dd id="attPhotoMethod">—</dd>
+    </dl>
+  </dialog>
 
   <footer>
 
@@ -1197,11 +1282,120 @@
     }
 
 
+    // ---------------------------------------------------------------
+    // Live camera: MJPEG stream (/api/stream), fully independent of the
+    // status polling below. The browser shows each frame as soon as the
+    // S3 delivers it, instead of fetching one JPEG every 1.2 s.
+    // ---------------------------------------------------------------
+
+    let streamStartedAt = 0;
+    let streamRetry = null;
+    let peopleRevision = null;
+    let refreshing = false;
+
+
+    function stopStream() {
+
+      clearTimeout(streamRetry);
+
+      streamRetry = null;
+
+      streamStartedAt = 0;
+
+      // Removing src closes the HTTP stream connection.
+      $('camera').removeAttribute('src');
+
+    }
+
+
+    function scheduleStream(ms) {
+
+      if (!active || streamRetry) {
+
+        return;
+
+      }
+
+      streamRetry = setTimeout(() => {
+
+        streamRetry = null;
+
+        startStream();
+
+      }, ms);
+
+    }
+
+
+    async function startStream() {
+
+      clearTimeout(streamRetry);
+
+      streamRetry = null;
+
+      if (!active || document.visibilityState === 'hidden') {
+
+        return;
+
+      }
+
+      try {
+
+        const data = await api('/api/stream/token', 'POST');
+
+        streamStartedAt = Date.now();
+
+        $('camera').src =
+          '/api/stream?token=' + encodeURIComponent(data.token);
+
+      } catch (e) {
+
+        message('Không mở được luồng camera: ' + e.message);
+
+        scheduleStream(3000);
+
+      }
+
+    }
+
+
+    $('camera').addEventListener('error', () => {
+
+      if (active && $('camera').getAttribute('src')) {
+
+        scheduleStream(1500);
+
+      }
+
+    });
+
+
+    // Hidden tab: close the stream (saves Wi-Fi; the S3 returns to
+    // radar-driven mode). Visible again: reopen it.
+    document.addEventListener('visibilitychange', () => {
+
+      if (document.visibilityState === 'hidden') {
+
+        stopStream();
+
+      } else if (active) {
+
+        startStream();
+
+        refresh();
+
+      }
+
+    });
+
+
     async function refresh() {
 
       if (
 
         !active ||
+
+        refreshing ||
 
         document.visibilityState === 'hidden'
 
@@ -1212,16 +1406,92 @@
       }
 
 
+      refreshing = true;
+
+
       try {
 
-        const [status, people] = await Promise.all([
+        const status = await api('/api/status');
 
-          api('/api/status'),
 
-          api('/api/people')
+        // The people table is rebuilt only when the gallery changed.
+        if (status.gallery_revision !== peopleRevision) {
 
-        ]);
+          const people = await api('/api/people');
 
+          peopleRevision = status.gallery_revision;
+
+          renderPeople(people);
+
+        }
+
+
+        $('cameraStatus').textContent =
+
+          `Trạng thái: ${status.status || 'Chờ ảnh'}`;
+
+
+        $('metrics').textContent =
+
+          `Camera: ${status.camera_fps ?? 0} fps` +
+
+          ` | AI: ${status.ai_ms ?? '-'} ms` +
+
+          ` | Số khuôn mặt: ${status.face_count ?? 0}` +
+
+          ` | Điểm cosine: ${status.score ?? '-'}` +
+
+          ` | Số nhân viên: ${status.people_count ?? 0}`;
+
+
+        // Watchdog: the server sees no viewer although we opened a
+        // stream (connection dropped silently) -> reopen it.
+        if (
+
+          streamStartedAt &&
+
+          Date.now() - streamStartedAt > 4000 &&
+
+          status.stream_viewers === 0
+
+        ) {
+
+          startStream();
+
+        }
+
+
+        renderEnrollment(status);
+
+
+        lastError = '';
+
+
+      } catch (e) {
+
+        if (e.message !== lastError) {
+
+          message(
+
+            'Lỗi kết nối: ' + e.message
+
+          );
+
+        }
+
+
+        lastError = e.message;
+
+      } finally {
+
+        refreshing = false;
+
+      }
+
+    }
+
+
+    function renderPeople(people) {
 
         const list = $('people');
 
@@ -1261,20 +1531,10 @@
 
         }
 
-
-        $('cameraStatus').textContent =
-
-          `Trạng thái: ${status.status || 'Chờ ảnh'}`;
+    }
 
 
-        $('metrics').textContent =
-
-          `Số khuôn mặt: ${status.face_count ?? 0}` +
-
-          ` | Điểm cosine: ${status.score ?? '-'}` +
-
-          ` | Số nhân viên: ${status.people_count ?? 0}`;
-
+    function renderEnrollment(status) {
 
         const enrollment = status.enrollment;
 
@@ -1363,67 +1623,6 @@
 
         }
 
-
-        const picture = await fetch(
-
-          '/api/preview',
-
-          {
-
-            headers: headers(),
-
-            cache: 'no-store'
-
-          }
-
-        );
-
-
-        if (picture.ok) {
-
-          const blob = await picture.blob();
-
-
-          const url = URL.createObjectURL(blob);
-
-
-          const old = $('camera').dataset.url;
-
-
-          $('camera').src = url;
-
-          $('camera').dataset.url = url;
-
-
-          if (old) {
-
-            URL.revokeObjectURL(old);
-
-          }
-
-        }
-
-
-        lastError = '';
-
-
-      } catch (e) {
-
-        if (e.message !== lastError) {
-
-          message(
-
-            'Lỗi kết nối: ' + e.message
-
-          );
-
-        }
-
-
-        lastError = e.message;
-
-      }
-
     }
 
 
@@ -1433,11 +1632,20 @@
 
       lastError = '';
 
+      peopleRevision = null;
+
 
       message('Đang kết nối...');
 
 
       await refresh();
+
+      // Open the live stream only after the key was accepted.
+      if (!lastError) {
+
+        startStream();
+
+      }
 
     };
 
@@ -1537,6 +1745,8 @@
     };
 
 
+    // Status text / progress only (the video no longer depends on it).
+    // `refreshing` guarantees requests never overlap.
     setInterval(
 
       () => {
@@ -1549,10 +1759,231 @@
 
       },
 
-      1200
+      700
 
     );
 
+  </script>
+
+
+  <script>
+    // Attendance UI is isolated from refresh(), enrollment and camera preview.
+    (() => {
+      'use strict';
+      const el = id => document.getElementById(id);
+      const key = el('key');
+      const list = el('attPeople');
+      const dialog = el('attPhotoDialog');
+      const img = el('attPhotoImage');
+      const methods = { RFID: 'RFID', FINGER: 'Vân tay', FACE: 'Khuôn mặt' };
+      const eventPattern = /^[0-9a-f]{32}$/;
+      const dayFormat = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+      const clockFormat = new Intl.DateTimeFormat('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+      });
+      let connected = false, generation = 0, request = null, timer = null;
+      let shownDay = '', photoRequest = null, photoURL = null, photoGeneration = 0;
+      function today() {
+        const p = Object.fromEntries(dayFormat.formatToParts(new Date()).map(x => [x.type, x.value]));
+        return `${p.year}-${p.month}-${p.day}`;
+      }
+      function displayDay(day) { return day.split('-').reverse().join('/'); }
+      function methodName(m) { return Object.hasOwn(methods, m) ? methods[m] : String(m || '—'); }
+      function notice(text, warning = false) {
+        el('attNotice').textContent = text;
+        el('attNotice').dataset.warning = String(warning);
+      }
+      function empty(text) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 8; td.className = 'att-empty'; td.textContent = text;
+        tr.append(td); list.replaceChildren(tr); el('attCount').textContent = '—';
+      }
+      function clearPhoto() {
+        ++photoGeneration;
+        if (photoRequest) photoRequest.abort();
+        photoRequest = null;
+        img.hidden = true; img.removeAttribute('src');
+        if (photoURL) URL.revokeObjectURL(photoURL);
+        photoURL = null;
+      }
+      function closePhoto() {
+        clearPhoto();
+        if (dialog.open) dialog.close();
+      }
+      function setDay(day) {
+        if (shownDay !== day) {
+          shownDay = day; closePhoto(); empty('Chưa tải dữ liệu');
+        }
+        el('attDate').textContent = displayDay(day);
+      }
+      function stop() {
+        ++generation; connected = false;
+        clearTimeout(timer); timer = null;
+        if (request) request.abort();
+        request = null; closePhoto();
+        empty('Chưa tải dữ liệu');
+        el('attReload').disabled = true;
+      }
+      function textCell(value) {
+        const td = document.createElement('td'); td.textContent = value ?? '—'; return td;
+      }
+      // Giờ: HH:MM như bảng mẫu; giờ đầy đủ HH:MM:SS nằm trong tooltip.
+      function timeCell(event, arrival) {
+        if (!event) return textCell('—');
+        const td = document.createElement('td');
+        const time = document.createElement('span');
+        time.className = 'att-time' + (arrival ? ' att-arrival' : '');
+        time.textContent = (event.time || '—').slice(0, 5);
+        time.title = event.time || '';
+        td.append(time); return td;
+      }
+      function methodCell(event) {
+        return textCell(event ? methodName(event.method) : '—');
+      }
+      // Ảnh được S3 tải lên laptop sau bản ghi Sheets vài giây.
+      const PHOTO_PENDING_MS = 30000;
+      function photoCell(person, event, label, day) {
+        const td = document.createElement('td');
+        const eid = event && event.event_id;
+        const expectedPath = '/api/attendance/photo/' + eid;
+        if (!event) { td.textContent = '—'; return td; }
+        if (event.photo_available === true && event.photo_status === 'AVAILABLE' &&
+            typeof eid === 'string' && eventPattern.test(eid) && event.photo_url === expectedPath) {
+          const button = document.createElement('button');
+          button.type = 'button'; button.className = 'att-photo-link'; button.textContent = 'Ảnh';
+          button.setAttribute('aria-label', `Xem ảnh ${label.toLowerCase()} của ID ${person.id}`);
+          button.addEventListener('click', () => openPhoto(person, event, label, day));
+          td.append(button);
+        } else if (event.photo_status === 'UNAVAILABLE' && typeof event.timestamp_ms === 'number' &&
+                   Date.now() - event.timestamp_ms < PHOTO_PENDING_MS) {
+          const text = document.createElement('span'); text.className = 'att-pending';
+          text.textContent = 'Đang xử lý…'; text.title = 'Ảnh đang được tải lên laptop';
+          td.append(text);
+        } else {
+          const text = document.createElement('span'); text.className = 'muted';
+          text.textContent = event.photo_status === 'MISMATCH' ? 'Không khớp' : '—';
+          text.title = event.photo_status === 'NO_EVENT_ID' ? 'Bản ghi cũ không có EventID' :
+            event.photo_status === 'MISMATCH' ? 'Ảnh không khớp dữ liệu sự kiện' : 'Chưa có ảnh hoặc không lưu được ảnh';
+          td.append(text);
+        }
+        return td;
+      }
+      async function openPhoto(person, event, label, day) {
+        if (!connected || day !== today()) { setDay(today()); return; }
+        clearPhoto();
+        const g = photoGeneration;
+        const ctrl = new AbortController(); photoRequest = ctrl;
+        el('attPhotoTitle').textContent = 'Ảnh đối chứng — ' + label;
+        el('attPhotoId').textContent = person.id;
+        el('attPhotoName').textContent = person.name || '—';
+        el('attPhotoTime').textContent = `${displayDay(day)} ${event.time}`;
+        el('attPhotoMethod').textContent = methodName(event.method);
+        const msg = el('attPhotoMessage'); msg.hidden = false; msg.textContent = 'Đang tải ảnh...';
+        if (!dialog.open) dialog.showModal();
+        const timeout = setTimeout(() => ctrl.abort(), 10000);
+        try {
+          const resp = await fetch('/api/attendance/photo/' + event.event_id, {
+            headers: { 'X-Admin-Key': key.value }, cache: 'no-store', signal: ctrl.signal
+          });
+          if (!resp.ok) throw new Error(resp.status === 403 ? 'Khóa quản trị không hợp lệ.' : 'Không tìm thấy hoặc không tải được ảnh.');
+          if (!(resp.headers.get('Content-Type') || '').toLowerCase().startsWith('image/jpeg')) throw new Error('Phản hồi không phải JPEG.');
+          const blob = await resp.blob();
+          if (g !== photoGeneration || !dialog.open || !connected || day !== today()) return;
+          photoURL = URL.createObjectURL(blob);
+          img.src = photoURL;
+          await img.decode();
+          if (g !== photoGeneration || !dialog.open || !connected || day !== today()) return;
+          img.hidden = false; msg.hidden = true;
+        } catch (e) {
+          if (g !== photoGeneration || !dialog.open) return;
+          img.hidden = true; img.removeAttribute('src');
+          if (photoURL) URL.revokeObjectURL(photoURL);
+          photoURL = null; msg.hidden = false;
+          msg.textContent = e.name === 'AbortError' ? 'Tải ảnh quá thời gian.' : (e.message || 'Không thể mở ảnh.');
+        } finally {
+          clearTimeout(timeout);
+          if (photoRequest === ctrl) photoRequest = null;
+        }
+      }
+      function render(data) {
+        if (data.date !== today() || data.timezone !== 'Asia/Ho_Chi_Minh' || data.ok !== true || !Array.isArray(data.people)) {
+          throw new Error('Dữ liệu chấm công không đúng ngày hoặc định dạng.');
+        }
+        setDay(data.date);
+        const fragment = document.createDocumentFragment();
+        for (const person of data.people) {
+          const tr = document.createElement('tr');
+          tr.append(textCell(person.id), textCell(person.name),
+            timeCell(person.arrival, true), methodCell(person.arrival),
+            photoCell(person, person.arrival, 'Giờ đến', data.date),
+            timeCell(person.departure, false), methodCell(person.departure),
+            photoCell(person, person.departure, 'Giờ về', data.date));
+          fragment.append(tr);
+        }
+        if (data.people.length) list.replaceChildren(fragment);
+        else empty('Chưa có lượt chấm công hôm nay.');
+        el('attCount').textContent = `${data.people.length} nhân viên`;
+        notice(data.stale ? 'Đang hiển thị dữ liệu đệm trong ngày; Google Sheets chưa cập nhật được.' :
+          'Cập nhật lúc ' + clockFormat.format(new Date()) + ' (giờ Việt Nam).', Boolean(data.stale));
+      }
+      async function refreshAttendance() {
+        clearTimeout(timer); timer = null;
+        if (!connected || request || document.visibilityState === 'hidden') return;
+        setDay(today());
+        const g = generation;
+        const ctrl = new AbortController(); request = ctrl;
+        el('attReload').disabled = true;
+        const timeout = setTimeout(() => ctrl.abort(), 20000);
+        try {
+          const resp = await fetch('/api/attendance/today', {
+            headers: { 'X-Admin-Key': key.value }, cache: 'no-store', signal: ctrl.signal
+          });
+          const data = await resp.json();
+          if (g !== generation || !connected) return;
+          if (resp.status === 403) {
+            stop(); notice('Khóa quản trị không hợp lệ. Vui lòng kết nối lại.', true); return;
+          }
+          if (!resp.ok || data.ok !== true) throw new Error(data.error || `HTTP ${resp.status}`);
+          render(data);
+        } catch (e) {
+          if (g !== generation || !connected) return;
+          setDay(today()); closePhoto(); empty('Không tải được dữ liệu chấm công.');
+          notice(e.name === 'AbortError' ? 'Google Sheets phản hồi quá thời gian.' : (e.message || 'Lỗi kết nối'), true);
+        } finally {
+          clearTimeout(timeout);
+          if (request === ctrl) request = null;
+          if (g === generation && connected) {
+            el('attReload').disabled = false;
+            timer = setTimeout(refreshAttendance, 15000);
+          }
+        }
+      }
+      function connect() {
+        stop(); setDay(today());
+        if (!key.value.trim()) { notice('Vui lòng nhập khóa quản trị.', true); return; }
+        connected = true; notice('Đang tải dữ liệu Google Sheets...');
+        refreshAttendance();
+      }
+      el('connectBtn').addEventListener('click', connect);
+      key.addEventListener('input', () => { stop(); notice('Kết nối lại bằng khóa quản trị để tải dữ liệu.'); });
+      el('attReload').addEventListener('click', refreshAttendance);
+      el('attPhotoClose').addEventListener('click', closePhoto);
+      dialog.addEventListener('cancel', e => { e.preventDefault(); closePhoto(); });
+      dialog.addEventListener('click', e => { if (e.target === dialog) {
+        const r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePhoto();
+      } });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') { clearTimeout(timer); timer = null; }
+        else { setDay(today()); if (connected) refreshAttendance(); }
+      });
+      // Reset previous-day rows even if a network request is in progress.
+      setInterval(() => { if (shownDay !== today()) { setDay(today()); if (connected) refreshAttendance(); } }, 1000);
+      setDay(today());
+    })();
   </script>
 
 </body>

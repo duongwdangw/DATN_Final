@@ -1,0 +1,544 @@
+[0;32mI (95) esp_image: segment 0: paddr=00010020 vaddr=3c0b002ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xa (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200942c
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3810,len:0x1870
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xc30
+load:0x403cc700,len:0x2eac
+entry 0x403c9904
+[0;32mI (26) boot: ESP-IDF v5.2.7 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov 11 2026 22:07:18[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v0.2[0m
+[0;32mI (33) boot: efuse block revision: v1.4[0m
+[0;32mI (38) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (43) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (48) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (52) boot: Enabling RNG early entropy source...[0m
+[0;32mI (58) boot: Partition Table:[0m
+[0;32mI (61) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (69) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (76) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (83) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (91) boot: End of partition table[0m
+[0;32mI (95) esp_image: segment 0: paddr=00010020 vaddr=3c0b0020 size=24338h (148280) map[0m
+[0;32mI (130) esp_image: segment 1: paddr=00034360 vaddr=3fc9c100 size=06048h ( 24648) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=0003a3b0 vaddr=40374000 size=05c68h ( 23656) load[0m
+[0;32mI (141) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=af21ch (717340) map[0m
+[0;32mI (270) esp_image: segment 4: paddr=000ef244 vaddr=40379c68 size=123d8h ( 74712) load[0m
+[0;32mI (297) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (297) boot: Disabling RNG early entropy source...[0m
+[0;32mI (298) cpu_start: Multicore app[0m
+[0;32mI (302) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (306) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (312) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (318) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (323) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (328) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (333) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (339) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (345) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (350) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (357) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (362) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (366) esp_psram: Speed: 40MHz[0m
+[0;32mI (1101) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (1110) cpu_start: Pro cpu start user code[0m
+[0;32mI (1110) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (1110) cpu_start: Application information:[0m
+[0;32mI (1110) cpu_start: Project name:     face_cam_s3[0m
+[0;32mI (1111) cpu_start: App version:      1[0m
+[0;32mI (1111) cpu_start: Compile time:     Nov 11 2026 22:07:22[0m
+[0;32mI (1111) cpu_start: ELF file SHA256:  65c87cc0b...[0m
+[0;32mI (1111) cpu_start: ESP-IDF:          v5.2.7[0m
+[0;32mI (1111) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (1111) cpu_start: Max chip rev:     v0.99 [0m
+[0;32mI (1112) cpu_start: Chip rev:         v0.2[0m
+[0;32mI (1112) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (1112) heap_init: At 3FCA7898 len 00041E78 (263 KiB): RAM[0m
+[0;32mI (1112) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (1113) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (1113) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM[0m
+[0;32mI (1113) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (1114) spi_flash: detected chip: boya[0m
+[0;32mI (1114) spi_flash: flash io: dio[0m
+[0;33mW (1115) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (1115) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (1115) sleep: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (1116) sleep: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (1117) main_task: Started on CPU0[0m
+[0;32mI (1118) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (1119) main_task: Calling app_main()[0m
+[0;32mI (1131) FACE_S3: PSRAM bytes=8388608[0m
+[0;32mI (1132) s3 ll_cam: DMA Channel=0[0m
+[0;32mI (1132) cam_hal: cam init ok[0m
+[0;32mI (1132) sccb: pin_sda 4 pin_scl 5[0m
+[0;32mI (1133) sccb: sccb_i2c_port=1[0m
+[0;32mI (1143) camera: Detected camera at address=0x3c[0m
+[0;32mI (1145) camera: Detected OV3660 camera[0m
+[0;32mI (1145) camera: Camera PID=0x3660 VER=0x00 MIDL=0x00 MIDH=0x00[0m
+[0;32mI (1460) cam_hal: buffer_size: 16384, half_buffer_size: 1024, node_buffer_size: 1024, node_cnt: 16, total_cnt: 60[0m
+[0;32mI (1460) cam_hal: Allocating 61440 Byte frame buffer in PSRAM[0m
+[0;32mI (1460) cam_hal: Allocating 61440 Byte frame buffer in PSRAM[0m
+[0;32mI (1461) cam_hal: cam config ok[0m
+[0;32mI (1474) ov3660: Calculated VCO: 100000000 Hz, PLLCLK: 100000000 Hz, SYSCLK: 25000000 Hz, PCLK: 5000000 Hz[0m
+[0;32mI (1509) pp: pp rom version: e7ae62f[0m
+[0;32mI (1510) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1512) wifi:wifi driver task: 3fcc8cb4, prio:23, stack:6656, core=0[0m
+[0;32mI (1519) wifi:wifi firmware version: ff41b26[0m
+[0;32mI (1519) wifi:wifi certification version: v7.0[0m
+[0;32mI (1519) wifi:config NVS flash: enabled[0m
+[0;32mI (1520) wifi:config nano formating: disabled[0m
+[0;32mI (1520) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1520) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1520) wifi:Init management short buffer num: 32[0m
+[0;32mI (1520) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1521) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1521) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1521) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1521) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1522) wifi_init: rx ba win: 6[0m
+[0;32mI (1522) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1522) wifi_init: udp mbox: 6[0m
+[0;32mI (1523) wifi_init: tcp mbox: 6[0m
+[0;32mI (1523) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1523) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1523) wifi_init: tcp mss: 1440[0m
+[0;32mI (1523) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1523) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1524) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1525) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1568) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;33mW (1610) cam_hal: NO-SOI[0m
+[0;32mI (1613) wifi:mode : sta (e0:72:a1:d6:c7:e0)[0m
+[0;32mI (1614) wifi:enable tsf[0m
+[0;32mI (1616) wifi:Set ps type: 0, coexist: 0[0m
+
+[0;32mI (1618) FACE_S3: ATT evidence enabled; camera settings unchanged[0m
+[0;32mI (1618) FACE_S3: Camera initialized[0m
+[0;32mI (1619) FACE_S3: AI server: http://172.20.10.4:5000/api/frame, target period 100 ms[0m
+[0;32mI (1619) main_task: Returned from app_main()[0m
+[0;32mI (1625) FACE_S3: UART HANDSHAKE PASS[0m
+[0;32mI (1636) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1[0m
+[0;32mI (1637) wifi:state: init -> auth (b0)[0m
+[0;31mE (1642) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (1643) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (1643) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1645) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;32mI (1646) wifi:state: auth -> assoc (0)[0m
+[0;31mE (1647) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (1647) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1650) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (1650) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (1651) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;32mI (1654) wifi:state: assoc -> run (10)[0m
+[0;31mE (1654) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (1655) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (1656) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;32mI (1799) wifi:connected with Lighthouse, aid = 1, channel 6, BW20, bssid = da:de:f0:92:4d:ef[0m
+[0;32mI (1800) wifi:security: WPA2-PSK, phy: bgn, rssi: -31, cipher(pairwise:0x3, group:0x3), pmf:0[0m
+[0;32mI (1802) wifi:pm start, type: 0[0m
+
+[0;32mI (1802) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (1802) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;31mE (1825) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (1825) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (1826) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (1826) FACE_S3: Frame HTTP failed: ESP_ERR_HTTP_CONNECT (attempt 1)[0m
+[0;31mE (1830) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (1831) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (1831) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (1831) FACE_S3: Frame HTTP failed: ESP_ERR_HTTP_CONNECT (attempt 2)[0m
+[0;32mI (1878) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;31mE (2337) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (2338) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (2338) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (2338) FACE_S3: Frame HTTP failed: ESP_ERR_HTTP_CONNECT (attempt 1)[0m
+[0;31mE (2341) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (2342) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (2342) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (2342) FACE_S3: Frame HTTP failed: ESP_ERR_HTTP_CONNECT (attempt 2)[0m
+[0;31mE (2658) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (2658) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (2659) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2661) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (2662) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (2662) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;32mI (2804) esp_netif_handlers: sta ip: 172.20.10.2, mask: 255.255.255.240, gw: 172.20.10.1[0m
+[0;32mI (2805) FACE_S3: Camera IP: 172.20.10.2[0m
+[0;32mI (2883) wifi:<ba-add>idx:0 (ifx:0, da:de:f0:92:4d:ef), tid:0, ssn:3, winSize:64[0m
+[0;32mI (6672) FACE_S3: STREAM fps=3.1 cam=1ms http+ai=228ms fail=2 live=1 viewer=0[0m
+[0;32mI (8767) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (12733) FACE_S3: STREAM fps=1.9 cam=1ms http+ai=492ms fail=0 live=1 viewer=0[0m
+[0;32mI (15844) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (17841) FACE_S3: STREAM fps=3.3 cam=1ms http+ai=288ms fail=0 live=1 viewer=0[0m
+[0;32mI (22990) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (23131) FACE_S3: STREAM fps=3.9 cam=1ms http+ai=239ms fail=0 live=1 viewer=0[0m
+[0;32mI (28610) FACE_S3: STREAM fps=2.9 cam=1ms http+ai=330ms fail=0 live=1 viewer=0[0m
+[0;32mI (30129) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (34569) FACE_S3: STREAM fps=2.0 cam=1ms http+ai=485ms fail=0 live=1 viewer=0[0m
+[0;32mI (37412) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (39628) FACE_S3: STREAM fps=3.9 cam=1ms http+ai=239ms fail=0 live=1 viewer=0[0m
+[0;32mI (44405) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (46474) FACE_S3: STREAM fps=1.7 cam=1ms http+ai=558ms fail=0 live=1 viewer=1[0m
+[0;32mI (51497) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (51702) FACE_S3: STREAM fps=1.9 cam=1ms http+ai=511ms fail=0 live=1 viewer=1[0m
+[0;32mI (57301) FACE_S3: STREAM fps=1.9 cam=1ms http+ai=497ms fail=0 live=1 viewer=1[0m
+[0;32mI (58304) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (62309) FACE_S3: STREAM fps=2.3 cam=1ms http+ai=405ms fail=0 live=1 viewer=1[0m
+[0;32mI (62606) FACE_S3: FACE match id=101 queued for MAIN[0m
+[0;32mI (64231) FACE_S3: FACE UART ACK id=101 bytes=18432[0m
+[0;32mI (65327) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (67472) FACE_S3: STREAM fps=3.2 cam=1ms http+ai=291ms fail=0 live=1 viewer=1[0m
+[0;32mI (72642) FACE_S3: STREAM fps=1.7 cam=1ms http+ai=560ms fail=0 live=1 viewer=1[0m
+[0;32mI (72810) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (78275) FACE_S3: STREAM fps=1.2 cam=1ms http+ai=793ms fail=0 live=1 viewer=1[0m
+[0;32mI (79957) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (83804) FACE_S3: STREAM fps=1.6 cam=1ms http+ai=602ms fail=0 live=1 viewer=1[0m
+[0;32mI (86854) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (89220) FACE_S3: STREAM fps=2.5 cam=1ms http+ai=375ms fail=0 live=1 viewer=1[0m
+[0;32mI (93845) FACE_S3: ATT accepted event=0c0f9ea7b8c1101ddfcb3109b6bcd536 id=101 method=FINGER[0m
+[0;32mI (93892) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (94469) FACE_S3: ATT JPEG saved event=0c0f9ea7b8c1101ddfcb3109b6bcd536 id=101 method=FINGER bytes=11441[0m
+[0;32mI (96649) FACE_S3: STREAM fps=1.7 cam=7ms http+ai=552ms fail=0 live=1 viewer=1[0m
+[0;32mI (101127) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (101718) FACE_S3: STREAM fps=0.9 cam=1ms http+ai=1002ms fail=0 live=1 viewer=1[0m
+[0;32mI (106936) FACE_S3: STREAM fps=1.9 cam=1ms http+ai=509ms fail=0 live=1 viewer=1[0m
+[0;32mI (108074) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (112035) FACE_S3: STREAM fps=0.9 cam=1ms http+ai=1008ms fail=0 live=1 viewer=1[0m
+[0;32mI (115085) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (117426) FACE_S3: STREAM fps=1.6 cam=1ms http+ai=585ms fail=0 live=1 viewer=1[0m
+[0;32mI (122274) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (122653) FACE_S3: STREAM fps=0.5 cam=1ms http+ai=1730ms fail=0 live=1 viewer=1[0m
+[0;32mI (127882) FACE_S3: STREAM fps=2.2 cam=1ms http+ai=424ms fail=0 live=1 viewer=1[0m
+[0;32mI (129349) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (133081) FACE_S3: STREAM fps=3.6 cam=1ms http+ai=261ms fail=0 live=1 viewer=1[0m
+[0;32mI (136334) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (139196) FACE_S3: STREAM fps=0.8 cam=1ms http+ai=1211ms fail=0 live=1 viewer=1[0m
+[0;32mI (143389) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (144511) FACE_S3: STREAM fps=2.2 cam=1ms http+ai=431ms fail=0 live=1 viewer=1[0m
+[0;32mI (147884) FACE_S3: Face deleted on server ID=101[0m
+[0;32mI (148288) FACE_S3: Face deleted on server ID=101[0m
+[0;32mI (149556) FACE_S3: STREAM fps=0.9 cam=1ms http+ai=996ms fail=0 live=1 viewer=1[0m
+[0;32mI (150561) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (155010) FACE_S3: STREAM fps=1.8 cam=1ms http+ai=533ms fail=0 live=1 viewer=1[0m
+[0;32mI (157460) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (160513) FACE_S3: STREAM fps=1.8 cam=1ms http+ai=538ms fail=0 live=1 viewer=1[0m
+[0;32mI (164186) FACE_S3: ATT accepted event=bfac02acbd8591ac5863e34ea3355629 id=103 method=FINGER[0m
+[0;32mI (164843) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (166717) FACE_S3: ATT JPEG saved event=bfac02acbd8591ac5863e34ea3355629 id=103 method=FINGER bytes=13103[0m
+[0;32mI (166826) FACE_S3: ATT accepted event=6149c84d494c341cb6b309e155102213 id=103 method=FINGER[0m
+[0;32mI (167472) FACE_S3: ATT JPEG saved event=6149c84d494c341cb6b309e155102213 id=103 method=FINGER bytes=13153[0m
+[0;32mI (167473) FACE_S3: STREAM fps=0.8 cam=1ms http+ai=1148ms fail=0 live=1 viewer=1[0m
+[0;32mI (171984) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (172727) FACE_S3: STREAM fps=2.0 cam=1ms http+ai=465ms fail=0 live=1 viewer=1[0m
+[0;32mI (177942) FACE_S3: STREAM fps=1.1 cam=1ms http+ai=857ms fail=0 live=1 viewer=1[0m
+[0;32mI (178667) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (183096) FACE_S3: STREAM fps=3.8 cam=1ms http+ai=242ms fail=0 live=1 viewer=1[0m
+[0;32mI (185918) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (188258) FACE_S3: STREAM fps=3.2 cam=1ms http+ai=292ms fail=0 live=1 viewer=1[0m
+[0;32mI (192801) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (193449) FACE_S3: STREAM fps=1.9 cam=1ms http+ai=507ms fail=0 live=1 viewer=1[0m
+[0;32mI (198620) FACE_S3: STREAM fps=4.2 cam=1ms http+ai=221ms fail=0 live=1 viewer=1[0m
+[0;32mI (199825) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (201508) FACE_S3: Face deleted on server ID=102[0m
+[0;32mI (203661) FACE_S3: STREAM fps=3.1 cam=1ms http+ai=303ms fail=0 live=1 viewer=1[0m
+[0;32mI (207025) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (209579) FACE_S3: STREAM fps=2.0 cam=1ms http+ai=481ms fail=0 live=1 viewer=1[0m
+[0;32mI (214359) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (215404) FACE_S3: STREAM fps=1.8 cam=1ms http+ai=517ms fail=0 live=1 viewer=1[0m
+[0;32mI (220613) FACE_S3: STREAM fps=2.6 cam=1ms http+ai=360ms fail=0 live=1 viewer=1[0m
+[0;32mI (221362) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (221540) FACE_S3: Face deleted on server ID=103[0m
+[0;32mI (225622) FACE_S3: STREAM fps=3.3 cam=1ms http+ai=282ms fail=0 live=1 viewer=1[0m
+[0;32mI (228547) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (229198) FACE_S3: Face deleted on server ID=104[0m
+[0;32mI (230822) FACE_S3: STREAM fps=2.4 cam=1ms http+ai=388ms fail=0 live=1 viewer=1[0m
+[0;32mI (235662) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (235843) FACE_S3: STREAM fps=1.5 cam=1ms http+ai=615ms fail=0 live=1 viewer=1[0m
+[0;32mI (240692) FACE_S3: Face deleted on server ID=105[0m
+[0;32mI (240898) FACE_S3: STREAM fps=2.5 cam=1ms http+ai=377ms fail=0 live=1 viewer=1[0m
+[0;32mI (242932) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (246420) FACE_S3: STREAM fps=3.0 cam=1ms http+ai=310ms fail=0 live=1 viewer=1[0m
+[0;32mI (250347) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (252771) FACE_S3: STREAM fps=1.7 cam=1ms http+ai=565ms fail=0 live=1 viewer=1[0m
+[0;32mI (257233) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (257814) FACE_S3: STREAM fps=1.5 cam=1ms http+ai=618ms fail=0 live=1 viewer=1[0m
+[0;32mI (262850) FACE_S3: STREAM fps=2.9 cam=1ms http+ai=323ms fail=0 live=1 viewer=1[0m
+[0;32mI (264313) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (268253) FACE_S3: STREAM fps=3.1 cam=1ms http+ai=304ms fail=0 live=1 viewer=1[0m
+[0;32mI (271444) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (273294) FACE_S3: STREAM fps=3.5 cam=1ms http+ai=268ms fail=0 live=1 viewer=1[0m
+[0;32mI (278453) FACE_S3: STREAM fps=3.4 cam=1ms http+ai=275ms fail=0 live=1 viewer=1[0m
+[0;32mI (278668) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (284856) FACE_S3: STREAM fps=0.7 cam=1ms http+ai=1268ms fail=0 live=1 viewer=1[0m
+[0;32mI (286197) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (290118) FACE_S3: STREAM fps=2.6 cam=1ms http+ai=364ms fail=0 live=1 viewer=1[0m
+[0;32mI (295302) FACE_S3: STREAM fps=2.8 cam=1ms http+ai=334ms fail=0 live=1 viewer=1[0m
+[0;33mW (295767) FACE_S3: UART no ACK type=7 seq=110 attempt=1[0m
+[0;33mW (295775) FACE_S3: UART recovered seq=110 attempt=2[0m
+[0;32mI (295782) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (300281) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (300497) FACE_S3: STREAM fps=4.0 cam=1ms http+ai=235ms fail=0 live=1 viewer=1[0m
+[0;32mI (306403) FACE_S3: STREAM fps=2.0 cam=1ms http+ai=480ms fail=0 live=1 viewer=1[0m
+[0;32mI (307358) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (311458) FACE_S3: STREAM fps=3.1 cam=1ms http+ai=304ms fail=0 live=1 viewer=1[0m
+[0;32mI (316470) FACE_S3: STREAM fps=3.7 cam=1ms http+ai=251ms fail=0 live=1 viewer=1[0m
+[0;33mW (316929) FACE_S3: UART no ACK type=7 seq=116 attempt=1[0m
+[0;33mW (316937) FACE_S3: UART recovered seq=116 attempt=2[0m
+[0;32mI (316944) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (321580) FACE_S3: STREAM fps=2.9 cam=1ms http+ai=329ms fail=0 live=1 viewer=1[0m
+[0;32mI (321620) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (326651) FACE_S3: STREAM fps=2.9 cam=1ms http+ai=326ms fail=0 live=1 viewer=1[0m
+[0;32mI (328750) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (331668) FACE_S3: STREAM fps=4.1 cam=1ms http+ai=227ms fail=0 live=1 viewer=1[0m
+[0;32mI (335761) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (336822) FACE_S3: STREAM fps=2.3 cam=1ms http+ai=416ms fail=0 live=1 viewer=1[0m
+[0;32mI (341902) FACE_S3: STREAM fps=2.9 cam=1ms http+ai=325ms fail=0 live=1 viewer=1[0m
+[0;32mI (342876) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (346931) FACE_S3: STREAM fps=3.5 cam=1ms http+ai=267ms fail=0 live=1 viewer=1[0m
+[0;32mI (349970) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (352305) FACE_S3: STREAM fps=2.9 cam=1ms http+ai=324ms fail=0 live=1 viewer=1[0m
+[0;32mI (356949) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (357623) FACE_S3: STREAM fps=2.6 cam=1ms http+ai=368ms fail=0 live=1 viewer=1[0m
+[0;32mI (363183) FACE_S3: STREAM fps=3.2 cam=1ms http+ai=297ms fail=0 live=1 viewer=1[0m
+[0;32mI (364018) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (368365) FACE_S3: STREAM fps=3.6 cam=1ms http+ai=261ms fail=0 live=1 viewer=1[0m
+[0;32mI (370981) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (373477) FACE_S3: STREAM fps=3.5 cam=1ms http+ai=272ms fail=0 live=1 viewer=1[0m
+[0;32mI (378148) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (378530) FACE_S3: STREAM fps=4.3 cam=1ms http+ai=218ms fail=0 live=1 viewer=1[0m
+[0;32mI (383744) FACE_S3: STREAM fps=4.2 cam=1ms http+ai=225ms fail=0 live=1 viewer=1[0m
+[0;32mI (386208) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (388892) FACE_S3: STREAM fps=3.8 cam=1ms http+ai=244ms fail=0 live=1 viewer=1[0m
+[0;32mI (392206) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (395326) FACE_S3: STREAM fps=4.6 cam=1ms http+ai=199ms fail=0 live=1 viewer=1[0m
+[0;32mI (399383) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (400501) FACE_S3: STREAM fps=4.6 cam=1ms http+ai=204ms fail=0 live=1 viewer=1[0m
+[0;32mI (405620) FACE_S3: STREAM fps=3.9 cam=1ms http+ai=244ms fail=0 live=1 viewer=1[0m
+[0;32mI (406516) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (410774) FACE_S3: STREAM fps=3.6 cam=1ms http+ai=259ms fail=0 live=1 viewer=1[0m
+[0;32mI (415940) FACE_S3: STREAM fps=2.7 cam=1ms http+ai=357ms fail=0 live=1 viewer=1[0m
+[0;33mW (416081) FACE_S3: UART no ACK type=7 seq=144 attempt=1[0m
+[0;33mW (416089) FACE_S3: UART recovered seq=144 attempt=2[0m
+[0;32mI (416096) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (420599) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (421034) FACE_S3: STREAM fps=3.5 cam=1ms http+ai=270ms fail=0 live=1 viewer=1[0m
+[0;32mI (426102) FACE_S3: STREAM fps=3.3 cam=1ms http+ai=286ms fail=0 live=1 viewer=1[0m
+[0;32mI (427621) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (431368) FACE_S3: STREAM fps=4.5 cam=1ms http+ai=196ms fail=0 live=1 viewer=1[0m
+[0;32mI (434886) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (436396) FACE_S3: STREAM fps=1.9 cam=1ms http+ai=491ms fail=0 live=1 viewer=1[0m
+[0;32mI (441802) FACE_S3: STREAM fps=2.5 cam=1ms http+ai=370ms fail=0 live=1 viewer=1[0m
+[0;32mI (442208) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (448299) FACE_S3: STREAM fps=1.3 cam=1ms http+ai=709ms fail=0 live=1 viewer=1[0m
+[0;32mI (448993) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (451804) FACE_S3: ATT accepted event=17819f26ea9019be59e829af51c2937e id=101 method=FINGER[0m
+[0;32mI (453615) FACE_S3: STREAM fps=1.1 cam=4ms http+ai=867ms fail=0 live=1 viewer=1[0m
+[0;32mI (454646) FACE_S3: ATT accepted event=3fafb693dd812166ecb0014289625a0d id=101 method=FINGER[0m
+[0;32mI (455386) FACE_S3: ATT JPEG saved event=17819f26ea9019be59e829af51c2937e id=101 method=FINGER bytes=12577[0m
+[0;32mI (456193) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (456816) FACE_S3: ATT JPEG saved event=3fafb693dd812166ecb0014289625a0d id=101 method=FINGER bytes=12578[0m
+[0;32mI (457703) FACE_S3: ATT accepted event=b873fcbca19f0ee61db92a8b8b3d9e6b id=101 method=RFID[0m
+[0;32mI (458587) FACE_S3: ATT JPEG saved event=b873fcbca19f0ee61db92a8b8b3d9e6b id=101 method=RFID bytes=12440[0m
+[0;32mI (459828) FACE_S3: STREAM fps=1.1 cam=29ms http+ai=848ms fail=0 live=1 viewer=1[0m
+[0;32mI (463230) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (464849) FACE_S3: STREAM fps=3.1 cam=1ms http+ai=299ms fail=0 live=1 viewer=1[0m
+[0;32mI (469940) FACE_S3: STREAM fps=4.5 cam=1ms http+ai=209ms fail=0 live=1 viewer=1[0m
+[0;33mW (472284) FACE_S3: UART no ACK type=7 seq=161 attempt=1[0m
+[0;33mW (472291) FACE_S3: UART recovered seq=161 attempt=2[0m
+[0;32mI (472306) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (475082) FACE_S3: STREAM fps=4.4 cam=1ms http+ai=211ms fail=0 live=1 viewer=1[0m
+[0;32mI (477638) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (480165) FACE_S3: STREAM fps=3.1 cam=1ms http+ai=306ms fail=0 live=1 viewer=1[0m
+[0;32mI (484800) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (485267) FACE_S3: STREAM fps=1.3 cam=1ms http+ai=717ms fail=0 live=1 viewer=1[0m
+[0;32mI (490278) FACE_S3: STREAM fps=4.9 cam=1ms http+ai=189ms fail=0 live=1 viewer=1[0m
+[0;32mI (491624) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (495437) FACE_S3: STREAM fps=4.4 cam=1ms http+ai=212ms fail=0 live=1 viewer=1[0m
+[0;32mI (498821) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (500625) FACE_S3: STREAM fps=4.6 cam=1ms http+ai=204ms fail=0 live=1 viewer=1[0m
+[0;32mI (505739) FACE_S3: STREAM fps=3.7 cam=1ms http+ai=256ms fail=0 live=1 viewer=1[0m
+[0;32mI (505803) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (510971) FACE_S3: STREAM fps=4.9 cam=1ms http+ai=186ms fail=0 live=1 viewer=1[0m
+[0;32mI (512797) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (516703) FACE_S3: STREAM fps=2.7 cam=1ms http+ai=346ms fail=0 live=1 viewer=1[0m
+[0;32mI (519874) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (521802) FACE_S3: STREAM fps=2.9 cam=1ms http+ai=328ms fail=0 live=1 viewer=1[0m
+[0;32mI (526868) FACE_S3: STREAM fps=3.7 cam=1ms http+ai=253ms fail=0 live=1 viewer=1[0m
+[0;32mI (526902) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (531880) FACE_S3: STREAM fps=1.9 cam=1ms http+ai=489ms fail=0 live=1 viewer=1[0m
+[0;32mI (534006) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (536935) FACE_S3: STREAM fps=3.9 cam=1ms http+ai=240ms fail=0 live=1 viewer=1[0m
+[0;32mI (540977) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (542509) FACE_S3: STREAM fps=2.8 cam=1ms http+ai=336ms fail=0 live=1 viewer=1[0m
+[0;32mI (547631) FACE_S3: STREAM fps=3.7 cam=1ms http+ai=258ms fail=0 live=1 viewer=1[0m
+[0;32mI (548240) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (552646) FACE_S3: STREAM fps=3.1 cam=1ms http+ai=301ms fail=0 live=1 viewer=1[0m
+[0;32mI (555405) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (557706) FACE_S3: STREAM fps=2.9 cam=1ms http+ai=325ms fail=0 live=1 viewer=1[0m
+[0;32mI (562784) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (562889) FACE_S3: STREAM fps=3.0 cam=1ms http+ai=312ms fail=0 live=1 viewer=1[0m
+[0;32mI (567974) FACE_S3: STREAM fps=2.1 cam=1ms http+ai=450ms fail=0 live=1 viewer=1[0m
+[0;32mI (570896) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (574213) FACE_S3: STREAM fps=1.4 cam=1ms http+ai=681ms fail=0 live=1 viewer=1[0m
+[0;32mI (577937) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (579880) FACE_S3: STREAM fps=2.2 cam=1ms http+ai=422ms fail=0 live=1 viewer=1[0m
+[0;32mI (585207) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (585531) FACE_S3: STREAM fps=2.1 cam=1ms http+ai=459ms fail=0 live=1 viewer=1[0m
+[0;32mI (590900) FACE_S3: STREAM fps=1.1 cam=1ms http+ai=883ms fail=0 live=1 viewer=1[0m
+[0;32mI (592219) FACE_S3: Website checking employee ID=101[0m
+[0;32mI (592238) FACE_S3: MAIN employee check ID=101 exists=1[0m
+[0;32mI (592783) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (593690) FACE_S3: MAIN verification delivered ID=101[0m
+[0;32mI (596370) FACE_S3: STREAM fps=1.8 cam=1ms http+ai=535ms fail=0 live=1 viewer=1[0m
+[0;32mI (599426) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (601440) FACE_S3: STREAM fps=3.7 cam=1ms http+ai=254ms fail=0 live=1 viewer=1[0m
+[0;32mI (606372) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (606579) FACE_S3: STREAM fps=1.7 cam=2ms http+ai=558ms fail=0 live=1 viewer=1[0m
+[0;32mI (611663) FACE_S3: STREAM fps=3.7 cam=2ms http+ai=255ms fail=0 live=1 viewer=1[0m
+[0;32mI (613516) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (616843) FACE_S3: STREAM fps=2.3 cam=2ms http+ai=419ms fail=0 live=1 viewer=1[0m
+[0;32mI (620549) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (622014) FACE_S3: STREAM fps=3.4 cam=2ms http+ai=274ms fail=0 live=1 viewer=1[0m
+[0;32mI (627320) FACE_S3: STREAM fps=1.6 cam=2ms http+ai=576ms fail=0 live=1 viewer=1[0m
+[0;32mI (627599) FACE_S3: FACE roster synchronized: 0 IDs[0m
+[0;32mI (633062) FACE_S3: STREAM fps=2.6 cam=2ms http+ai=370ms fail=0 live=1 viewer=1[0m
+[0;32mI (634720) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (635998) FACE_S3: FACE match id=101 queued for MAIN[0m
+[0;32mI (637623) FACE_S3: FACE UART ACK id=101 bytes=18432[0m
+[0;32mI (637651) FACE_S3: ATT accepted event=f38f3559bd4418e45b37c847c09ea3ec id=101 method=FACE[0m
+[0;32mI (637727) FACE_S3: ATT JPEG saved event=f38f3559bd4418e45b37c847c09ea3ec id=101 method=FACE bytes=14523[0m
+[0;32mI (639489) FACE_S3: STREAM fps=2.4 cam=1ms http+ai=389ms fail=0 live=1 viewer=1[0m
+[0;32mI (641658) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (644513) FACE_S3: STREAM fps=5.7 cam=2ms http+ai=160ms fail=0 live=1 viewer=1[0m
+[0;32mI (646066) FACE_S3: FACE match id=101 queued for MAIN[0m
+[0;32mI (647691) FACE_S3: FACE UART ACK id=101 bytes=18432[0m
+[0;32mI (647719) FACE_S3: ATT accepted event=63bf5ed43139ed6062604d4e252d63f0 id=101 method=FACE[0m
+[0;32mI (647893) FACE_S3: ATT JPEG saved event=63bf5ed43139ed6062604d4e252d63f0 id=101 method=FACE bytes=16249[0m
+[0;32mI (648842) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (649711) FACE_S3: STREAM fps=3.0 cam=2ms http+ai=312ms fail=0 live=1 viewer=1[0m
+[0;32mI (654822) FACE_S3: STREAM fps=7.8 cam=1ms http+ai=109ms fail=0 live=1 viewer=1[0m
+[0;32mI (655932) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (656108) FACE_S3: FACE match id=101 queued for MAIN[0m
+[0;32mI (657733) FACE_S3: FACE UART ACK id=101 bytes=18432[0m
+[0;32mI (657762) FACE_S3: ATT accepted event=ec02f76b7096fb8d72a51346c034b0bc id=101 method=FACE[0m
+[0;32mI (657909) FACE_S3: ATT JPEG saved event=ec02f76b7096fb8d72a51346c034b0bc id=101 method=FACE bytes=17980[0m
+[0;32mI (659908) FACE_S3: STREAM fps=5.1 cam=2ms http+ai=182ms fail=0 live=1 viewer=1[0m
+[0;32mI (662925) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (664981) FACE_S3: STREAM fps=3.9 cam=1ms http+ai=242ms fail=0 live=1 viewer=1[0m
+[0;32mI (670246) FACE_S3: STREAM fps=2.8 cam=1ms http+ai=339ms fail=0 live=1 viewer=0[0m
+[0;32mI (670318) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (675465) FACE_S3: STREAM fps=4.4 cam=1ms http+ai=213ms fail=0 live=1 viewer=0[0m
+[0;32mI (677435) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (680517) FACE_S3: STREAM fps=4.1 cam=1ms http+ai=229ms fail=0 live=1 viewer=0[0m
+[0;32mI (684400) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (685753) FACE_S3: STREAM fps=3.6 cam=1ms http+ai=264ms fail=0 live=1 viewer=0[0m
+[0;32mI (691206) FACE_S3: STREAM fps=3.1 cam=1ms http+ai=309ms fail=0 live=1 viewer=0[0m
+[0;32mI (691508) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (696285) FACE_S3: STREAM fps=5.5 cam=1ms http+ai=164ms fail=0 live=1 viewer=0[0m
+[0;32mI (698530) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (702274) FACE_S3: STREAM fps=2.8 cam=1ms http+ai=336ms fail=0 live=1 viewer=0[0m
+[0;32mI (706382) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (707691) FACE_S3: STREAM fps=3.6 cam=1ms http+ai=257ms fail=0 live=1 viewer=0[0m
+[0;32mI (712806) FACE_S3: STREAM fps=1.5 cam=1ms http+ai=627ms fail=0 live=1 viewer=0[0m
+[0;32mI (712831) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (717828) FACE_S3: STREAM fps=1.7 cam=1ms http+ai=546ms fail=0 live=1 viewer=0[0m
+[0;32mI (719828) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (722839) FACE_S3: STREAM fps=1.3 cam=1ms http+ai=704ms fail=0 live=1 viewer=0[0m
+[0;32mI (726790) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (727846) FACE_S3: STREAM fps=2.5 cam=1ms http+ai=373ms fail=0 live=1 viewer=0[0m
+[0;32mI (732995) FACE_S3: STREAM fps=2.9 cam=1ms http+ai=332ms fail=0 live=1 viewer=0[0m
+[0;32mI (733926) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (738026) FACE_S3: STREAM fps=2.7 cam=1ms http+ai=348ms fail=0 live=1 viewer=0[0m
+[0;32mI (740937) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (743231) FACE_S3: STREAM fps=7.1 cam=1ms http+ai=121ms fail=0 live=1 viewer=0[0m
+[0;32mI (748164) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (748404) FACE_S3: STREAM fps=3.2 cam=1ms http+ai=292ms fail=0 live=1 viewer=0[0m
+[0;32mI (753470) FACE_S3: STREAM fps=4.5 cam=1ms http+ai=208ms fail=0 live=1 viewer=0[0m
+[0;32mI (755055) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (758594) FACE_S3: STREAM fps=4.6 cam=1ms http+ai=202ms fail=0 live=1 viewer=0[0m
+[0;32mI (762165) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (763824) FACE_S3: STREAM fps=3.6 cam=1ms http+ai=264ms fail=0 live=1 viewer=0[0m
+[0;32mI (768954) FACE_S3: STREAM fps=3.3 cam=1ms http+ai=289ms fail=0 live=1 viewer=0[0m
+[0;32mI (769245) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (774245) FACE_S3: STREAM fps=2.6 cam=1ms http+ai=366ms fail=0 live=1 viewer=0[0m
+[0;32mI (776401) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (779578) FACE_S3: STREAM fps=4.1 cam=1ms http+ai=229ms fail=0 live=1 viewer=0[0m
+[0;32mI (783361) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (784691) FACE_S3: STREAM fps=2.7 cam=1ms http+ai=353ms fail=0 live=1 viewer=0[0m
+[0;32mI (790731) FACE_S3: STREAM fps=2.1 cam=1ms http+ai=453ms fail=0 live=1 viewer=0[0m
+[0;33mW (792927) FACE_S3: UART no ACK type=7 seq=279 attempt=1[0m
+[0;33mW (792935) FACE_S3: UART recovered seq=279 attempt=2[0m
+[0;32mI (792950) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (795852) FACE_S3: STREAM fps=3.5 cam=1ms http+ai=273ms fail=0 live=1 viewer=0[0m
+[0;32mI (797595) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (800927) FACE_S3: STREAM fps=4.3 cam=1ms http+ai=218ms fail=0 live=1 viewer=0[0m
+[0;32mI (805015) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (806121) FACE_S3: STREAM fps=3.2 cam=1ms http+ai=294ms fail=0 live=1 viewer=0[0m
+[0;32mI (811317) FACE_S3: STREAM fps=3.6 cam=1ms http+ai=262ms fail=0 live=1 viewer=0[0m
+[0;32mI (811809) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (816339) FACE_S3: STREAM fps=3.7 cam=1ms http+ai=253ms fail=0 live=1 viewer=0[0m
+[0;32mI (819319) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (821415) FACE_S3: STREAM fps=3.3 cam=1ms http+ai=286ms fail=0 live=1 viewer=0[0m
+[0;32mI (826510) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (826836) FACE_S3: STREAM fps=1.8 cam=1ms http+ai=531ms fail=0 live=1 viewer=0[0m
+[0;32mI (832008) FACE_S3: STREAM fps=0.9 cam=1ms http+ai=1022ms fail=0 live=1 viewer=0[0m
+[0;32mI (833786) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (837483) FACE_S3: STREAM fps=1.6 cam=1ms http+ai=597ms fail=0 live=1 viewer=0[0m
+[0;32mI (840779) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (842681) FACE_S3: STREAM fps=1.7 cam=1ms http+ai=565ms fail=0 live=1 viewer=0[0m
+[0;32mI (847762) FACE_S3: STREAM fps=1.7 cam=1ms http+ai=552ms fail=0 live=1 viewer=0[0m
+[0;32mI (847797) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (852916) FACE_S3: STREAM fps=2.9 cam=1ms http+ai=331ms fail=0 live=1 viewer=0[0m
+[0;32mI (854905) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (858041) FACE_S3: STREAM fps=4.0 cam=1ms http+ai=229ms fail=0 live=1 viewer=0[0m
+[0;32mI (861864) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (863498) FACE_S3: STREAM fps=1.4 cam=1ms http+ai=670ms fail=0 live=1 viewer=0[0m
+[0;32mI (868540) FACE_S3: STREAM fps=3.5 cam=1ms http+ai=268ms fail=0 live=1 viewer=0[0m
+[0;32mI (868916) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (874827) FACE_S3: STREAM fps=2.0 cam=1ms http+ai=471ms fail=0 live=1 viewer=0[0m
+[0;32mI (876023) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (879987) FACE_S3: STREAM fps=2.3 cam=1ms http+ai=418ms fail=0 live=1 viewer=0[0m
+[0;32mI (883013) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (885323) FACE_S3: STREAM fps=2.2 cam=1ms http+ai=432ms fail=0 live=1 viewer=0[0m
+[0;32mI (889996) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (890575) FACE_S3: STREAM fps=2.6 cam=1ms http+ai=363ms fail=0 live=1 viewer=0[0m
+[0;32mI (895629) FACE_S3: STREAM fps=3.3 cam=1ms http+ai=284ms fail=0 live=1 viewer=0[0m
+[0;32mI (897070) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (900674) FACE_S3: STREAM fps=4.3 cam=1ms http+ai=217ms fail=0 live=1 viewer=0[0m
+[0;32mI (904106) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (905853) FACE_S3: STREAM fps=4.2 cam=1ms http+ai=223ms fail=0 live=1 viewer=0[0m
+[0;32mI (910880) FACE_S3: STREAM fps=2.1 cam=1ms http+ai=445ms fail=0 live=1 viewer=0[0m
+[0;32mI (911075) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (916074) FACE_S3: STREAM fps=2.6 cam=1ms http+ai=359ms fail=0 live=1 viewer=0[0m
+[0;32mI (918306) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (921081) FACE_S3: STREAM fps=3.5 cam=1ms http+ai=266ms fail=0 live=1 viewer=0[0m
+[0;32mI (925287) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (926274) FACE_S3: STREAM fps=2.6 cam=1ms http+ai=358ms fail=0 live=1 viewer=0[0m
+[0;32mI (931274) FACE_S3: STREAM fps=4.1 cam=1ms http+ai=226ms fail=0 live=1 viewer=0[0m
+[0;32mI (932342) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (936540) FACE_S3: STREAM fps=3.7 cam=1ms http+ai=250ms fail=0 live=1 viewer=0[0m
+[0;32mI (939341) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (942146) FACE_S3: STREAM fps=2.6 cam=1ms http+ai=359ms fail=0 live=1 viewer=0[0m
+[0;32mI (946490) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (947315) FACE_S3: STREAM fps=3.0 cam=1ms http+ai=311ms fail=0 live=1 viewer=0[0m
+[0;32mI (952581) FACE_S3: STREAM fps=2.8 cam=1ms http+ai=339ms fail=0 live=1 viewer=0[0m
+[0;32mI (953665) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (958870) FACE_S3: STREAM fps=1.2 cam=1ms http+ai=774ms fail=0 live=1 viewer=0[0m
+[0;32mI (960721) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (964511) FACE_S3: STREAM fps=1.5 cam=1ms http+ai=615ms fail=0 live=1 viewer=0[0m
+[0;32mI (967855) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (969893) FACE_S3: STREAM fps=2.2 cam=1ms http+ai=436ms fail=0 live=1 viewer=0[0m
+[0;32mI (976244) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (976532) FACE_S3: STREAM fps=1.2 cam=1ms http+ai=818ms fail=0 live=1 viewer=0[0m
+[0;32mI (981640) FACE_S3: STREAM fps=3.1 cam=1ms http+ai=307ms fail=0 live=1 viewer=0[0m
+[0;32mI (981924) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (987116) FACE_S3: STREAM fps=2.9 cam=1ms http+ai=331ms fail=0 live=1 viewer=0[0m
+[0;32mI (989238) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (992163) FACE_S3: STREAM fps=3.7 cam=1ms http+ai=253ms fail=0 live=1 viewer=0[0m
+[0;32mI (996455) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (99748

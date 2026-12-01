@@ -17,6 +17,7 @@
 #include <ctype.h>
 
 #include "driver/gpio.h"
+#include "driver/ledc.h"
 #include "driver/spi_master.h"
 #include "driver/uart.h"
 
@@ -25,6 +26,7 @@
 #include "esp_log.h"
 #include "esp_rom_sys.h"
 #include "esp_timer.h"
+#include "esp_random.h"
 
 #include "face_uart_link.h"
 #include "nvs.h"
@@ -32,15 +34,20 @@
 static const char *TAG = "ACCESS";
 
 /* ============================================================
- * BUZZER
- *
- * Disabled until a safe transistor/MOSFET driver is installed.
- * A buzzer connected directly between 3V3 and GND cannot be
- * switched by software.
+ * BUZZER: PS1440P02BT (passive piezo, external drive).
+ * GPIO5 -> R7 -> NPN base. R8 is base pull-down.
+ * Fit a discharge resistor across the piezo per its datasheet.
+ * One short PWM beep for accepted attendance only.
  * ============================================================ */
 
-#define BUZZER_ENABLE 0
-#define BUZZER_PIN GPIO_NUM_5
+#define BUZZER_ENABLE       1
+#define BUZZER_PIN          GPIO_NUM_5
+#define BUZZER_FREQ_HZ      4000
+#define BUZZER_DURATION_MS  60
+#define BUZZER_DUTY         256U  /* 25% at 10-bit resolution */
+#define BUZZER_MODE         LEDC_LOW_SPEED_MODE
+#define BUZZER_TIMER        LEDC_TIMER_0
+#define BUZZER_CHANNEL      LEDC_CHANNEL_0
 
 #if BUZZER_ENABLE
 
@@ -49,51 +56,77 @@ static QueueHandle_t buzzer_queue;
 static void buzzer_task(void *arg)
 {
     (void)arg;
-
     uint8_t event;
 
     while (true) {
-        if (xQueueReceive(
-            buzzer_queue,
-            &event,
-            portMAX_DELAY) == pdTRUE) {
+        if (xQueueReceive(buzzer_queue, &event, portMAX_DELAY) != pdTRUE)
+            continue;
 
-            gpio_set_level(BUZZER_PIN, 1);
-            vTaskDelay(pdMS_TO_TICKS(80));
-            gpio_set_level(BUZZER_PIN, 0);
+        esp_err_t err = ledc_set_duty(BUZZER_MODE, BUZZER_CHANNEL,
+                                     BUZZER_DUTY);
+        if (err == ESP_OK)
+            err = ledc_update_duty(BUZZER_MODE, BUZZER_CHANNEL);
+        if (err == ESP_OK) {
+            vTaskDelay(pdMS_TO_TICKS(BUZZER_DURATION_MS) + 1);
+        } else {
+            ESP_LOGW(TAG, "BUZZER PWM start failed: %s", esp_err_to_name(err));
         }
+        /* Stop PWM and force transistor OFF, even after a start error. */
+        esp_err_t off = ledc_set_duty(BUZZER_MODE, BUZZER_CHANNEL, 0);
+        if (off == ESP_OK) off = ledc_update_duty(BUZZER_MODE, BUZZER_CHANNEL);
+        if (off != ESP_OK) (void)ledc_stop(BUZZER_MODE, BUZZER_CHANNEL, 0);
     }
 }
 
 static void buzzer_init(void)
 {
-    gpio_reset_pin(BUZZER_PIN);
-    gpio_set_level(BUZZER_PIN, 0);
+    if (gpio_reset_pin(BUZZER_PIN) != ESP_OK ||
+        gpio_set_level(BUZZER_PIN, 0) != ESP_OK ||
+        gpio_set_direction(BUZZER_PIN, GPIO_MODE_OUTPUT) != ESP_OK) {
+        ESP_LOGW(TAG, "BUZZER GPIO init failed");
+        return;
+    }
 
-    ESP_ERROR_CHECK(
-        gpio_set_direction(BUZZER_PIN, GPIO_MODE_OUTPUT)
-    );
+    const ledc_timer_config_t timer = {
+        .speed_mode = BUZZER_MODE,
+        .duty_resolution = LEDC_TIMER_10_BIT,
+        .timer_num = BUZZER_TIMER,
+        .freq_hz = BUZZER_FREQ_HZ,
+        .clk_cfg = LEDC_AUTO_CLK
+    };
+    const ledc_channel_config_t channel = {
+        .gpio_num = BUZZER_PIN,
+        .speed_mode = BUZZER_MODE,
+        .channel = BUZZER_CHANNEL,
+        .intr_type = LEDC_INTR_DISABLE,
+        .timer_sel = BUZZER_TIMER,
+        .duty = 0,
+        .hpoint = 0
+    };
 
-    buzzer_queue = xQueueCreate(2, sizeof(uint8_t));
+    esp_err_t err = ledc_timer_config(&timer);
+    if (err == ESP_OK) err = ledc_channel_config(&channel);
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "BUZZER LEDC init failed: %s", esp_err_to_name(err));
+        return;
+    }
 
-    if (!buzzer_queue ||
-        xTaskCreate(
-            buzzer_task,
-            "buzzer",
-            2048,
-            NULL,
-            3,
-            NULL
-        ) != pdPASS) {
-
-        ESP_LOGE(TAG, "BUZZER init failed");
+    buzzer_queue = xQueueCreate(1, sizeof(uint8_t));
+    if (!buzzer_queue) {
+        ESP_LOGW(TAG, "BUZZER queue allocation failed");
+        return;
+    }
+    if (xTaskCreate(buzzer_task, "buzzer", 2048, NULL, 4, NULL) != pdPASS) {
+        vQueueDelete(buzzer_queue);
+        buzzer_queue = NULL;
+        ESP_LOGW(TAG, "BUZZER task creation failed");
     }
 }
 
 static void buzzer_notify_success(void)
 {
     if (buzzer_queue) {
-        uint8_t event = 1;
+        const uint8_t event = 1;
         (void)xQueueSend(buzzer_queue, &event, 0);
     }
 }
@@ -1139,8 +1172,16 @@ static bool face_employee_authorized(uint16_t id)
  * All command transmissions are serialized.
  * ============================================================ */
 
+#define ATT_EVENT_ID_LEN       32
+#define ATT_SESSION_LEN        16
+#define ATT_PHOTO_QUEUE_US     700000LL
+#define ATT_PHOTO_ACK_US       250000LL
+
 typedef struct {
     char line[112];
+    /* Zero for existing admin/presence commands. */
+    int64_t evidence_deadline_us;
+    char evidence_session[ATT_SESSION_LEN + 1];
 } cam_command_t;
 
 typedef struct {
@@ -1154,6 +1195,8 @@ static QueueHandle_t cam_reply_q;
 
 static uint32_t cam_command_sequence = 0;
 static volatile bool cam_link_ready;
+/* Protected by state_mutex. Old S3 never sends ATT_READY. */
+static char cam_evidence_session[ATT_SESSION_LEN + 1];
 
 static bool cam_send_line(const char *line)
 {
@@ -1177,16 +1220,83 @@ static bool cam_send_line(const char *line)
     ) == pdTRUE;
 }
 
+/* Only the accepted attendance path can enqueue an evidence request.
+ * New S3 must announce ATT_READY:<16 lowercase hex chars> per UART session,
+ * reject mismatched sessions and enforce its own capture-age limit.
+ * FACE must use the exact original JPEG cached for this seq + CRC + session.
+ * Do not substitute a later camera frame when the FACE cache is missing.
+ */
+#ifdef GOOGLE_SHEET_EVENT_ID_API
+static void attendance_make_event_id(char out[ATT_EVENT_ID_LEN + 1])
+{
+    uint8_t random_bytes[16];
+    static const char hex[] = "0123456789abcdef";
+    esp_fill_random(random_bytes, sizeof(random_bytes));
+    for (size_t i = 0; i < sizeof(random_bytes); ++i) {
+        out[2 * i] = hex[random_bytes[i] >> 4];
+        out[2 * i + 1] = hex[random_bytes[i] & 0x0f];
+    }
+    out[ATT_EVENT_ID_LEN] = '\0';
+}
+
+static void cam_queue_evidence(const char *method, const char *id,
+                               const char *event_id, int64_t accepted_us,
+                               uint32_t face_seq, uint32_t face_crc)
+{
+    cam_command_t cmd = {0};
+    LOCK();
+    memcpy(cmd.evidence_session, cam_evidence_session,
+           sizeof(cmd.evidence_session));
+    UNLOCK();
+
+    if (!cam_command_q || !cam_link_ready || !cmd.evidence_session[0])
+        return; /* compatibility with the existing S3 firmware */
+
+    cmd.evidence_deadline_us = accepted_us + ATT_PHOTO_QUEUE_US;
+    if (esp_timer_get_time() >= cmd.evidence_deadline_us)
+        return;
+
+    int n;
+    if (strcmp(method, "FACE") == 0) {
+        if (!face_seq) return;
+        n = snprintf(cmd.line, sizeof(cmd.line),
+                     "ATT_FACE:%s:%s:%s:%" PRIu32 ":%08" PRIx32,
+                     cmd.evidence_session, id, event_id, face_seq, face_crc);
+    } else if (strcmp(method, "RFID") == 0 || strcmp(method, "FINGER") == 0) {
+        n = snprintf(cmd.line, sizeof(cmd.line),
+                     "ATT_PHOTO:%s:%s:%s:%s",
+                     cmd.evidence_session, id, method, event_id);
+    } else {
+        return;
+    }
+    if (n <= 0 || n >= (int)sizeof(cmd.line)) return;
+    if (xQueueSend(cam_command_q, &cmd, 0) != pdTRUE)
+        ESP_LOGW(TAG, "ATT evidence queue full, id=%s event=%s", id, event_id);
+}
+#endif
+
+static bool cam_evidence_command_fresh(const cam_command_t *cmd)
+{
+    if (!cmd->evidence_deadline_us) return true;
+    if (!cam_link_ready ||
+        esp_timer_get_time() >= cmd->evidence_deadline_us) return false;
+    LOCK();
+    bool same = strcmp(cmd->evidence_session, cam_evidence_session) == 0;
+    UNLOCK();
+    return same;
+}
+
 /* Wait for the ACK corresponding to this command. */
 
 static bool cam_wait_reply(
     uint32_t seq,
-    uint32_t crc)
+    uint32_t crc,
+    int64_t timeout_us)
 {
     cam_reply_t r;
 
     int64_t deadline =
-        esp_timer_get_time() + 4500000LL;
+        esp_timer_get_time() + timeout_us;
 
     while (esp_timer_get_time() < deadline) {
 
@@ -1226,6 +1336,12 @@ static void cam_command_task(void *arg)
                 portMAX_DELAY) != pdTRUE)
             continue;
 
+        const bool evidence = c.evidence_deadline_us != 0;
+        if (evidence && !cam_evidence_command_fresh(&c)) {
+            ESP_LOGW(TAG, "ATT evidence expired or session changed");
+            continue;
+        }
+
         const uint32_t seq =
             ++cam_command_sequence;
 
@@ -1241,13 +1357,16 @@ static void cam_command_task(void *arg)
         bool confirmed = false;
 
         for (unsigned attempt = 1;
-             attempt <= 3;
+             attempt <= (evidence ? 1U : 3U);
              attempt++) {
+
+            if (evidence && !cam_evidence_command_fresh(&c))
+                break;
 
             int64_t deadline =
                 esp_timer_get_time() + 3000000LL;
 
-            while (!cam_link_ready &&
+            while (!evidence && !cam_link_ready &&
                    esp_timer_get_time() < deadline) {
 
                 vTaskDelay(
@@ -1260,18 +1379,24 @@ static void cam_command_task(void *arg)
 
             xQueueReset(cam_reply_q);
 
-            if (
-                fl_send_frame(
-                    CAM_UART,
-                    cam_tx_mutex,
-                    FL_TYPE_COMMAND,
-                    seq,
-                    c.line,
-                    n,
-                    crc
-                ) &&
-                cam_wait_reply(seq, crc)
-            ) {
+            bool sent = false;
+            if (evidence) {
+                /* Optional evidence must not wait behind an occupied TX lock.
+                 * fl_send_frame(NULL mutex) is safe only while we own it. */
+                if (xSemaphoreTake(cam_tx_mutex, 0) != pdTRUE)
+                    break;
+                if (cam_evidence_command_fresh(&c)) {
+                    sent = fl_send_frame(CAM_UART, NULL, FL_TYPE_COMMAND,
+                                         seq, c.line, n, crc);
+                }
+                xSemaphoreGive(cam_tx_mutex);
+            } else {
+                sent = fl_send_frame(CAM_UART, cam_tx_mutex, FL_TYPE_COMMAND,
+                                     seq, c.line, n, crc);
+            }
+
+            if (sent &&
+                cam_wait_reply(seq, crc, evidence ? ATT_PHOTO_ACK_US : 4500000LL)) {
 
                 confirmed = true;
                 break;
@@ -1295,6 +1420,8 @@ static void cam_command_task(void *arg)
                 seq,
                 c.line
             );
+        } else if (evidence) {
+            ESP_LOGW(TAG, "ATT evidence command not ACKed; no retry");
         } else {
             ESP_LOGE(
                 TAG,
@@ -1462,9 +1589,11 @@ static bool attendance_ready(void)
 
 /* Unified attendance function for RFID, FINGER and FACE. */
 
-static bool grant(
+static bool grant_impl(
     const char *method,
-    const char *id)
+    const char *id,
+    uint32_t face_seq,
+    uint32_t face_crc)
 {
     int64_t now = esp_timer_get_time();
 
@@ -1512,21 +1641,37 @@ static bool grant(
         id
     );
 
-    tft_result_screen(
-        method,
-        id,
-        true
-    );
-
-    google_sheet_log_attendance(
-        id,
-        method,
-        "ESP32-GATE-1"
-    );
-
+    /* Local grant is authoritative. Never wait for the buzzer or photo. */
     buzzer_notify_success();
 
+#ifdef GOOGLE_SHEET_EVENT_ID_API
+    char event_id[ATT_EVENT_ID_LEN + 1];
+    attendance_make_event_id(event_id);
+
+    /* The queue copies the event ID. If log enqueue fails, do not request
+     * an orphan photo. The accepted local authentication is NOT revoked. */
+    bool queued = google_sheet_log_attendance_event(
+        id, method, "ESP32-GATE-1", event_id);
+    if (queued) {
+        ESP_LOGI(TAG, "ATT event=%s id=%s method=%s", event_id, id, method);
+        cam_queue_evidence(method, id, event_id, now, face_seq, face_crc);
+    } else {
+        ESP_LOGW(TAG, "ATT log queue unavailable; local grant retained");
+    }
+#else
+    /* Build-compatible with original google_sheet.h/c. */
+    (void)face_seq;
+    (void)face_crc;
+    (void)google_sheet_log_attendance(id, method, "ESP32-GATE-1");
+#endif
+
+    tft_result_screen(method, id, true);
     return true;
+}
+
+static bool grant(const char *method, const char *id)
+{
+    return grant_impl(method, id, 0, 0);
 }
 
 /* ============================================================
@@ -3061,6 +3206,19 @@ static bool face_handle_web_status(const char *s)
 
 static void cam_handle_status(const char *line)
 {
+    /* New camera capability announcement. Never changes face authorization. */
+    if (strncmp(line, "ATT_READY:", 10) == 0) {
+        const char *session = line + 10;
+        if (strlen(session) == ATT_SESSION_LEN &&
+            strspn(session, "0123456789abcdef") == ATT_SESSION_LEN) {
+            LOCK();
+            memcpy(cam_evidence_session, session, ATT_SESSION_LEN + 1);
+            UNLOCK();
+            ESP_LOGI(TAG, "ATT evidence capability ready");
+        }
+        return;
+    }
+
     /* New website employee verification and roster sync. */
     if (face_handle_web_status(line)) {
         return;
@@ -3200,7 +3358,9 @@ static void cam_handle_status(const char *line)
 
 static void cam_handle_face(
     const uint8_t *payload,
-    size_t len)
+    size_t len,
+    uint32_t face_seq,
+    uint32_t face_crc)
 {
     if (len != FL_MAX_PAYLOAD) {
         ESP_LOGW(
@@ -3247,7 +3407,7 @@ static void cam_handle_face(
 
     /* Same attendance function as RFID/fingerprint. */
 
-    if (grant("FACE", idstr)) {
+    if (grant_impl("FACE", idstr, face_seq, face_crc)) {
         tft_face_photo_screen(idstr);
     } else {
         ESP_LOGI(TAG, "FACE ATTENDANCE REJECT id=%u reason=BUSY_OR_COOLDOWN", (unsigned)emp);
@@ -3368,6 +3528,7 @@ static void cam_task(void *arg)
 
             face_roster_ready = false;
             face_receiving = false;
+            memset(cam_evidence_session, 0, sizeof(cam_evidence_session));
 
             UNLOCK();
 
@@ -3577,7 +3738,9 @@ static void cam_task(void *arg)
 
             cam_handle_face(
                 face_rx_payload,
-                h.len
+                h.len,
+                h.seq,
+                h.crc
             );
 
         } else {

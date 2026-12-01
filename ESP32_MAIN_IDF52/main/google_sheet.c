@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <strings.h>
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -28,7 +29,7 @@ static const char *TAG = "GSHEET";
  * existing) you get a NEW url, so keep this in sync with what you deployed.
  * ============================================================================
  */
-#define GSHEET_URL   "https://script.google.com/macros/s/AKfycbwLZmASNkulDk4Z0ukA9Q__ce7F0aUjePFPlifpsTAPBiUrWX2HK_jeqGNMFn3Izhgu4g/exec"
+#define GSHEET_URL   "https://script.google.com/macros/s/AKfycbzWTqgtkfa9jlr7pa5sDlaa5THTUgKOYQjFOzAt6Tjq4vTWeWeFNiCKdG1B0GJXCcrbgg/exec"
 
 /* Must match the API_TOKEN constant in Code.gs exactly. */
 #define GSHEET_TOKEN "ESP32_CHAM_CONG_2026"
@@ -37,21 +38,13 @@ static const char *TAG = "GSHEET";
 
 /* Response bodies here are always a couple hundred bytes at most
  * (id/name/method/device/error), so a fixed buffer is fine. */
-#define GSHEET_RESP_BUF_SIZE 512
+#define GSHEET_RESP_BUF_SIZE 1024
 
-/* Apps Script web apps 302-redirect once (sometimes twice) from
- * script.google.com to script.googleusercontent.com/macros/echo?... .
- * Google's echo endpoint only accepts POST, but esp_http_client's
- * built-in auto-redirect silently rewrites POST -> GET when following a
- * 301/302/303 (this is old, technically-standard-but-surprising HTTP
- * behavior), which made every request land as a GET on an endpoint that
- * only accepts POST -> "HTTP status 405" every time, even though the TLS
- * handshake and Apps Script code were both completely fine.
- *
- * Fix: auto-redirect is disabled below, and redirects are followed
- * manually, re-issuing each hop as a POST with the same body. */
+/* ContentService redirects to a one-time response URL. The initial
+ * /exec request is POST; retrieve its result with GET on the Google
+ * content host. Never resend credentials to the content URL. */
 #define GSHEET_MAX_MANUAL_REDIRECTS 3
-#define GSHEET_LOCATION_BUF_SIZE 512
+#define GSHEET_LOCATION_BUF_SIZE 1024
 
 /*
  * ============================================================================
@@ -65,7 +58,7 @@ static const char *TAG = "GSHEET";
  * verification alone, which is more than the 3-4 KB stacks used by
  * rfid_task/fingerprint_task/cam_task - calling it there directly used to
  * cause a stack overflow). A single dedicated "gsheet" task, created by
- * google_sheet_init() with its own generous 8 KB stack, drains the queue
+ * google_sheet_init() with its own generous 12 KB stack, drains the queue
  * and performs the actual blocking HTTP POST (including the manual
  * redirect handling above).
  * ============================================================================
@@ -74,10 +67,11 @@ typedef struct {
     char id[32];
     char method[16];
     char device[48];
+    char event_id[GSHEET_EVENT_ID_LEN + 1];
 } gsheet_record_t;
 
 #define GSHEET_QUEUE_LEN   8
-#define GSHEET_TASK_STACK  8192   /* sized for HTTPS/TLS - do not reduce */
+#define GSHEET_TASK_STACK  12288  /* HTTPS/TLS + response buffers */
 #define GSHEET_TASK_PRIO   4
 
 static QueueHandle_t s_gsheet_queue;
@@ -85,6 +79,8 @@ static QueueHandle_t s_gsheet_queue;
 typedef struct {
     char *buf;
     int len;
+    bool body_truncated;
+    bool location_truncated;
     char location[GSHEET_LOCATION_BUF_SIZE];
 } gsheet_resp_ctx_t;
 
@@ -96,13 +92,14 @@ static esp_err_t gsheet_http_event_handler(esp_http_client_event_t *evt)
     if (evt->event_id == HTTP_EVENT_ON_HEADER) {
         if (evt->header_key && strcasecmp(evt->header_key, "Location") == 0 &&
             evt->header_value) {
-            snprintf(ctx->location, sizeof(ctx->location), "%s", evt->header_value);
+            int n = snprintf(ctx->location, sizeof(ctx->location), "%s", evt->header_value);
+            ctx->location_truncated = n < 0 || n >= (int)sizeof(ctx->location);
         }
-    } else if (evt->event_id == HTTP_EVENT_ON_DATA &&
-               !esp_http_client_is_chunked_response(evt->client)) {
+    } else if (evt->event_id == HTTP_EVENT_ON_DATA) {
         if (ctx->buf) {
             int space = GSHEET_RESP_BUF_SIZE - 1 - ctx->len;
             int to_copy = evt->data_len < space ? evt->data_len : space;
+            if (to_copy < evt->data_len) ctx->body_truncated = true;
             if (to_copy > 0) {
                 memcpy(ctx->buf + ctx->len, evt->data, to_copy);
                 ctx->len += to_copy;
@@ -126,131 +123,158 @@ static bool gsheet_response_ok(const char *body)
            strstr(body, "\"ok\": true") != NULL;
 }
 
-/* Escapes '"' and '\\' so id/method/device can never break the JSON we
- * hand-build below (e.g. a mis-scanned FACE_ID string from the camera
- * UART, which is free text - see cam_task() in main.c). */
-static void gsheet_json_escape(const char *in, char *out, size_t out_sz)
+/* Escape all JSON control characters without silently truncating fields. */
+static bool gsheet_json_escape(const char *in, char *out, size_t cap)
 {
-    size_t o = 0;
-    if (!in) { if (out_sz) out[0] = 0; return; }
-    for (; *in && o + 2 < out_sz; ++in) {
-        if (*in == '"' || *in == '\\') {
-            if (o + 3 >= out_sz) break;
-            out[o++] = '\\';
+    static const char hex[] = "0123456789abcdef";
+    size_t n = 0;
+    if (!in) in = "";
+    for (; *in; ++in) {
+        unsigned char c = (unsigned char)*in;
+        size_t need = c < 0x20 ? 6 : (c == '"' || c == '\\' ? 2 : 1);
+        if (n + need >= cap) return false;
+        if (c < 0x20) {
+            out[n++] = '\\'; out[n++] = 'u';
+            out[n++] = '0'; out[n++] = '0';
+            out[n++] = hex[c >> 4]; out[n++] = hex[c & 0xf];
+        } else {
+            if (need == 2) out[n++] = '\\';
+            out[n++] = (char)c;
         }
-        out[o++] = *in;
     }
-    out[o] = 0;
+    if (n >= cap) return false;
+    out[n] = '\0';
+    return true;
 }
 
-/*
- * Performs the actual blocking HTTPS POST, following redirects manually
- * (see the big comment near GSHEET_MAX_MANUAL_REDIRECTS above for why).
- * Only ever called from gsheet_task() below, which has an 8 KB stack
- * sized for this - never call this directly from anywhere else.
- */
-static bool gsheet_http_send(const char *id, const char *method, const char *device)
+static bool gsheet_valid_event_id(const char *event_id)
 {
-    char id_esc[64], method_esc[32], device_esc[96];
-    gsheet_json_escape(id, id_esc, sizeof(id_esc));
-    gsheet_json_escape(method, method_esc, sizeof(method_esc));
-    gsheet_json_escape(device ? device : "", device_esc, sizeof(device_esc));
+    return event_id && strlen(event_id) == GSHEET_EVENT_ID_LEN &&
+           strspn(event_id, "0123456789abcdef") == GSHEET_EVENT_ID_LEN;
+}
 
-    char post_body[256];
+/* Only follow the expected Google response host, with an exact host boundary.
+ * A redirect to a login page or any unrelated host is an error. */
+static bool gsheet_content_url(const char *url)
+{
+    static const char prefix[] = "https://script.googleusercontent.com/";
+    return strncmp(url, prefix, sizeof(prefix) - 1) == 0;
+}
+
+/* Executed ONLY by the dedicated HTTPS worker. A fresh HTTP handle per hop
+ * prevents an old POST body/header from being carried into the GET. */
+static bool gsheet_http_send(const gsheet_record_t *rec)
+{
+    char id_esc[sizeof(rec->id) * 6];
+    char method_esc[sizeof(rec->method) * 6];
+    char device_esc[sizeof(rec->device) * 6];
+    char token_esc[sizeof(GSHEET_TOKEN) * 6];
+    if (!gsheet_json_escape(rec->id, id_esc, sizeof(id_esc)) ||
+        !gsheet_json_escape(rec->method, method_esc, sizeof(method_esc)) ||
+        !gsheet_json_escape(rec->device, device_esc, sizeof(device_esc)) ||
+        !gsheet_json_escape(GSHEET_TOKEN, token_esc, sizeof(token_esc))) {
+        ESP_LOGE(TAG, "JSON escaping failed");
+        return false;
+    }
+
+    char post_body[sizeof(id_esc) + sizeof(method_esc) + sizeof(device_esc) +
+                   sizeof(token_esc) + GSHEET_EVENT_ID_LEN + 96];
     int body_len = snprintf(post_body, sizeof(post_body),
-        "{\"token\":\"%s\",\"id\":\"%s\",\"method\":\"%s\",\"device\":\"%s\"}",
-        GSHEET_TOKEN, id_esc, method_esc, device_esc);
+        "{\"token\":\"%s\",\"id\":\"%s\",\"method\":\"%s\",\"device\":\"%s\",\"event_id\":\"%s\"}",
+        token_esc, id_esc, method_esc, device_esc, rec->event_id);
     if (body_len < 0 || body_len >= (int)sizeof(post_body)) {
-        ESP_LOGE(TAG, "POST body truncated, aborting send");
+        ESP_LOGE(TAG, "POST body truncated");
         return false;
     }
 
     char resp_buf[GSHEET_RESP_BUF_SIZE];
     char url[GSHEET_LOCATION_BUF_SIZE];
-    snprintf(url, sizeof(url), "%s", GSHEET_URL);
-
-    /*
-     * Created ONCE, before the redirect loop, and its address (&ctx) is
-     * handed to esp_http_client_init() as user_data. esp_http_client has
-     * no public "set_user_data" call to re-point an already-initialized
-     * client at a different context, so instead of creating a new ctx per
-     * hop, the SAME ctx is reused for every hop and its fields
-     * (len/buf contents/location) are simply reset before each
-     * esp_http_client_perform() call below.
-     */
-    gsheet_resp_ctx_t ctx = { .buf = resp_buf, .len = 0 };
-    ctx.location[0] = 0;
-
-    esp_http_client_config_t config = {
-        .url = url,
-        .method = HTTP_METHOD_POST,
-        .event_handler = gsheet_http_event_handler,
-        .user_data = &ctx,
-        .timeout_ms = GSHEET_HTTP_TIMEOUT_MS,
-        .disable_auto_redirect = true, /* we follow redirects ourselves, as POST */
-        .crt_bundle_attach = esp_crt_bundle_attach,
-    };
-    esp_http_client_handle_t client = esp_http_client_init(&config);
-    if (!client) {
-        ESP_LOGE(TAG, "esp_http_client_init failed");
-        return false;
-    }
-
-    bool ok = false;
+    int url_len = snprintf(url, sizeof(url), "%s", GSHEET_URL);
+    if (url_len < 0 || url_len >= (int)sizeof(url)) return false;
+    gsheet_resp_ctx_t ctx = { .buf = resp_buf };
+    bool is_post = true;
 
     for (int hop = 0; hop <= GSHEET_MAX_MANUAL_REDIRECTS; ++hop) {
-        /* Reset per-hop response state; ctx.buf still points at resp_buf,
-         * which we also clear so a stale body from a previous hop can
-         * never be misread as this hop's response. */
-        resp_buf[0] = 0;
+        resp_buf[0] = '\0';
         ctx.len = 0;
-        ctx.location[0] = 0;
+        ctx.location[0] = '\0';
+        ctx.body_truncated = false;
+        ctx.location_truncated = false;
 
-        esp_http_client_set_url(client, url);
-        esp_http_client_set_method(client, HTTP_METHOD_POST);
-        esp_http_client_set_header(client, "Content-Type", "application/json");
-        esp_http_client_set_post_field(client, post_body, body_len);
-
-        esp_err_t err = esp_http_client_perform(client);
+        esp_http_client_config_t config = {
+            .url = url,
+            .method = is_post ? HTTP_METHOD_POST : HTTP_METHOD_GET,
+            .event_handler = gsheet_http_event_handler,
+            .user_data = &ctx,
+            .timeout_ms = GSHEET_HTTP_TIMEOUT_MS,
+            .disable_auto_redirect = true,
+            .crt_bundle_attach = esp_crt_bundle_attach,
+        };
+        esp_http_client_handle_t client = esp_http_client_init(&config);
+        if (!client) {
+            ESP_LOGE(TAG, "esp_http_client_init failed");
+            return false;
+        }
+        esp_err_t err = ESP_OK;
+        if (is_post) {
+            err = esp_http_client_set_header(client, "Content-Type", "application/json");
+            if (err == ESP_OK)
+                err = esp_http_client_set_post_field(client, post_body, body_len);
+        }
+        if (err == ESP_OK) err = esp_http_client_perform(client);
+        int status = err == ESP_OK ? esp_http_client_get_status_code(client) : 0;
+        esp_http_client_cleanup(client);
         if (err != ESP_OK) {
-            ESP_LOGE(TAG, "HTTP request failed (hop %d): %s", hop, esp_err_to_name(err));
-            break;
+            ESP_LOGE(TAG, "HTTP request failed (hop %d): %s; event=%s",
+                     hop, esp_err_to_name(err), rec->event_id);
+            return false;
         }
 
-        int status = esp_http_client_get_status_code(client);
-
-        if ((status == 301 || status == 302 || status == 303 || status == 307 || status == 308) &&
-            ctx.location[0]) {
-            ESP_LOGI(TAG, "Following redirect (hop %d): %d -> %s", hop, status, ctx.location);
-            snprintf(url, sizeof(url), "%s", ctx.location);
-            continue; /* re-POST to the new location on the next loop iteration */
-        }
-
-        if (status == 200) {
-            ok = gsheet_response_ok(resp_buf);
-            if (ok) {
-                ESP_LOGI(TAG, "Logged to Google Sheet: id=%s method=%s", id, method);
-            } else {
-                ESP_LOGW(TAG, "Server rejected record: %s", resp_buf);
+        if (status == 301 || status == 302 || status == 303 ||
+            status == 307 || status == 308) {
+            if (hop == GSHEET_MAX_MANUAL_REDIRECTS || ctx.location_truncated ||
+                !gsheet_content_url(ctx.location)) {
+                ESP_LOGW(TAG, "Unexpected or excessive HTTP redirect: %d", status);
+                return false;
             }
-        } else {
-            ESP_LOGW(TAG, "HTTP status %d, body: %s", status, resp_buf);
+            /* ContentService returns a response URL, not another write API.
+             * GET only: do not send token or attendance body to that host. */
+            ESP_LOGI(TAG, "HTTP %d: fetching Google response with GET", status);
+            memcpy(url, ctx.location, strlen(ctx.location) + 1);
+            is_post = false;
+            continue;
         }
-        break;
-    }
 
-    if (client) esp_http_client_cleanup(client);
-    return ok;
+        if (status != 200 || ctx.body_truncated || !gsheet_response_ok(resp_buf)) {
+            ESP_LOGW(TAG, "Google Sheet response not confirmed: HTTP %d, event=%s",
+                     status, rec->event_id);
+            return false;
+        }
+        if (rec->event_id[0]) {
+            char expected[GSHEET_EVENT_ID_LEN + 16];
+            snprintf(expected, sizeof(expected), "\"event_id\":\"%s\"", rec->event_id);
+            if (!strstr(resp_buf, expected)) {
+                ESP_LOGW(TAG, "Write acknowledged but EventID not echoed; check Code.gs: %s",
+                         rec->event_id);
+                return false;
+            }
+        }
+        ESP_LOGI(TAG, "Logged to Google Sheet: id=%s method=%s event=%s",
+                 rec->id, rec->method, rec->event_id);
+        return true;
+    }
+    return false;
 }
 
-/* The only task in this file that ever touches the network. 8 KB stack,
+/* The only task in this file that ever touches the network. 12 KB stack,
  * created once by google_sheet_init(). */
 static void gsheet_task(void *arg)
 {
+    (void)arg;
     gsheet_record_t rec;
     for (;;) {
         if (xQueueReceive(s_gsheet_queue, &rec, portMAX_DELAY) == pdTRUE) {
-            gsheet_http_send(rec.id, rec.method, rec.device);
+            (void)gsheet_http_send(&rec);
         }
     }
 }
@@ -278,19 +302,31 @@ bool google_sheet_init(void)
     return true;
 }
 
-bool google_sheet_log_attendance(const char *id, const char *method,
-                                  const char *device)
+static bool gsheet_enqueue(const char *id, const char *method,
+                           const char *device, const char *event_id)
 {
     if (!s_gsheet_queue) {
         ESP_LOGW(TAG, "google_sheet_init() was never called; dropping record");
         return false;
     }
-    if (!id || !method) {
+    if (!id || !*id || !method || !*method) {
         ESP_LOGE(TAG, "id/method must not be NULL");
         return false;
     }
 
     gsheet_record_t rec = {0};
+    if (strlen(id) >= sizeof(rec.id) || strlen(method) >= sizeof(rec.method) ||
+        (device && strlen(device) >= sizeof(rec.device))) {
+        ESP_LOGW(TAG, "Attendance field too long");
+        return false;
+    }
+    if (event_id) {
+        if (!gsheet_valid_event_id(event_id)) {
+            ESP_LOGW(TAG, "Invalid attendance EventID");
+            return false;
+        }
+        memcpy(rec.event_id, event_id, sizeof(rec.event_id));
+    }
     strncpy(rec.id, id, sizeof(rec.id) - 1);
     strncpy(rec.method, method, sizeof(rec.method) - 1);
     strncpy(rec.device, device ? device : "", sizeof(rec.device) - 1);
@@ -302,4 +338,18 @@ bool google_sheet_log_attendance(const char *id, const char *method,
         return false;
     }
     return true;
+}
+
+bool google_sheet_log_attendance_event(const char *id, const char *method,
+                                       const char *device, const char *event_id)
+{
+    if (!event_id || !*event_id) return false;
+    return gsheet_enqueue(id, method, device, event_id);
+}
+
+/* Legacy API: the original MAIN can still send records without EventID. */
+bool google_sheet_log_attendance(const char *id, const char *method,
+                                 const char *device)
+{
+    return gsheet_enqueue(id, method, device, NULL);
 }

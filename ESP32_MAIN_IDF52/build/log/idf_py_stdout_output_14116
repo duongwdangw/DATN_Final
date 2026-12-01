@@ -1,0 +1,235 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15632
+ho 0 tail 12 room 4
+load:0x40080400,len:4
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (31) boot: ESP-IDF v5.2.7 2nd stage bootloader[0m
+[0;32mI (31) boot: compile time Oct 15 2026 22:12:24[0m
+[0;32mI (31) boot: Multicore bootloader[0m
+[0;32mI (35) boot: chip revision: v3.1[0m
+[0;32mI (39) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (44) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (48) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (53) boot: Enabling RNG early entropy source...[0m
+[0;32mI (58) boot: Partition Table:[0m
+[0;32mI (62) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (69) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (77) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (84) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (92) boot: End of partition table[0m
+[0;32mI (96) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=338a8h (211112) map[0m
+[0;32mI (177) esp_image: segment 1: paddr=000438d0 vaddr=3ffb0000 size=04368h ( 17256) load[0m
+[0;32mI (183) esp_image: segment 2: paddr=00047c40 vaddr=40080000 size=083d8h ( 33752) load[0m
+[0;32mI (197) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=aeb1ch (715548) map[0m
+[0;32mI (442) esp_image: segment 4: paddr=000feb44 vaddr=400883d8 size=12228h ( 74280) load[0m
+[0;32mI (485) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (485) boot: Disabling RNG early entropy source...[0m
+[0;32mI (497) cpu_start: Multicore app[0m
+[0;32mI (506) cpu_start: Pro cpu start user code[0m
+[0;32mI (506) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (506) cpu_start: Application information:[0m
+[0;32mI (509) cpu_start: Project name:     esp32main[0m
+[0;32mI (514) cpu_start: App version:      6938408-dirty[0m
+[0;32mI (520) cpu_start: Compile time:     Nov 27 2026 19:43:33[0m
+[0;32mI (526) cpu_start: ELF file SHA256:  a2b76a031...[0m
+[0;32mI (531) cpu_start: ESP-IDF:          v5.2.7[0m
+[0;32mI (536) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (541) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (545) cpu_start: Chip rev:         v3.1[0m
+[0;32mI (550) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (557) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (563) heap_init: At 3FFCFC10 len 000103F0 (64 KiB): DRAM[0m
+[0;32mI (570) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (576) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (582) heap_init: At 4009A600 len 00005A00 (22 KiB): IRAM[0m
+[0;32mI (590) spi_flash: detected chip: generic[0m
+[0;32mI (593) spi_flash: flash io: dio[0m
+[0;32mI (598) main_task: Started on CPU0[0m
+[0;32mI (602) main_task: Calling app_main()[0m
+[0;32mI (627) WIFI_TIME: Initializing Wi-Fi + NTP...[0m
+[0;32mI (632) wifi:wifi driver task: 3ffd87b8, prio:23, stack:6656, core=0[0m
+[0;32mI (642) wifi:wifi firmware version: ff41b26[0m
+[0;32mI (642) wifi:wifi certification version: v7.0[0m
+[0;32mI (643) wifi:config NVS flash: enabled[0m
+[0;32mI (643) wifi:config nano formating: disabled[0m
+[0;32mI (647) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (652) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (656) wifi:Init management short buffer num: 32[0m
+[0;32mI (660) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (664) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (668) wifi:Init static rx buffer num: 10[0m
+[0;32mI (672) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (677) wifi_init: rx ba win: 6[0m
+[0;32mI (680) wifi_init: tcpip mbox: 32[0m
+[0;32mI (684) wifi_init: udp mbox: 6[0m
+[0;32mI (687) wifi_init: tcp mbox: 6[0m
+[0;32mI (691) wifi_init: tcp tx win: 5760[0m
+[0;32mI (695) wifi_init: tcp rx win: 5760[0m
+[0;32mI (699) wifi_init: tcp mss: 1440[0m
+[0;32mI (703) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (708) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (714) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (722) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (804) wifi:mode : sta (00:70:07:1a:13:c0)[0m
+[0;32mI (805) wifi:enable tsf[0m
+[0;32mI (808) WIFI_TIME: Connecting to Wi-Fi: Lighthouse[0m
+[0;32mI (822) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1[0m
+[0;32mI (823) wifi:state: init -> auth (b0)[0m
+[0;32mI (836) wifi:state: auth -> assoc (0)[0m
+[0;32mI (843) wifi:state: assoc -> run (10)[0m
+[0;32mI (1026) wifi:connected with Lighthouse, aid = 2, channel 6, BW20, bssid = f6:47:ca:99:46:5e[0m
+[0;32mI (1026) wifi:security: WPA2-PSK, phy: bgn, rssi: -43, cipher(pairwise:0x3, group:0x3), pmf:0[0m
+[0;32mI (1034) wifi:pm start, type: 1[0m
+
+[0;32mI (1035) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (1071) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (2047) esp_netif_handlers: sta ip: 172.20.10.5, mask: 255.255.255.240, gw: 172.20.10.1[0m
+[0;32mI (2047) WIFI_TIME: Wi-Fi OK, IP: 172.20.10.5[0m
+[0;32mI (4726) wifi:<ba-add>idx:0 (ifx:0, f6:47:ca:99:46:5e), tid:0, ssn:3, winSize:64[0m
+[0;31mE (17301) WIFI_TIME: NTP: TIMEOUT, time not synced[0m
+[0;31mE (17301) WIFI_TIME: Skipping NTP because time sync failed[0m
+[0;32mI (17302) GSHEET: Google Sheet logging task started[0m
+[0;32mI (17307) gpio: GPIO[35]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (17371) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;31mE (18464) ACCESS: AS608 not responding - check TX/RX, GND and AS608_BAUD[0m
+[0;32mI (18466) ACCESS: CAM UART1 framed RX started (GPIO32), buffer=18434[0m
+[0;32mI (18468) ACCESS: LD2410C presence=0[0m
+[0;32mI (18473) ACCESS: ============================================[0m
+[0;32mI (18479) ACCESS: SYSTEM READY.[0m
+[0;32mI (18482) ACCESS: ADMIN: * | A:next | B:back/delete | C:select | #:exit[0m
+[0;32mI (18489) ACCESS: ============================================[0m
+[0;32mI (18496) main_task: Returned from app_main()[0m
+[0;31mE (27518) ACCESS: CAM COMMAND NOT ACKED seq=1 cmd=PRESENCE:0[0m
+[0;32mI (32572) ACCESS: LD2410C presence=1[0m
+[0;32mI (32672) ACCESS: LD2410C presence=0[0m
+[0;32mI (33472) ACCESS: LD2410C presence=1[0m
+[0;32mI (34472) ACCESS: LD2410C presence=0[0m
+[0;32mI (41572) ACCESS: LD2410C presence=1[0m
+[0;31mE (41722) ACCESS: CAM COMMAND NOT ACKED seq=2 cmd=PRESENCE:1[0m
+[0;32mI (42672) ACCESS: LD2410C presence=0[0m
+[0;32mI (43372) ACCESS: LD2410C presence=1[0m
+[0;32mI (43672) ACCESS: LD2410C presence=0[0m
+[0;32mI (43772) ACCESS: LD2410C presence=1[0m
+[0;32mI (43973) ACCESS: LD2410C presence=0[0m
+[0;32mI (44373) ACCESS: LD2410C presence=1[0m
+[0;32mI (44473) ACCESS: LD2410C presence=0[0m
+[0;32mI (45373) ACCESS: LD2410C presence=1[0m
+[0;32mI (45473) ACCESS: LD2410C presence=0[0m
+[0;32mI (46373) ACCESS: LD2410C presence=1[0m
+[0;32mI (46573) ACCESS: LD2410C presence=0[0m
+[0;31mE (50872) ACCESS: CAM COMMAND NOT ACKED seq=3 cmd=PRESENCE:0[0m
+[0;31mE (60022) ACCESS: CAM COMMAND NOT ACKED seq=4 cmd=PRESENCE:1[0m
+[0;33mW (3245) WIFI_TIME: Wi-Fi disconnected, retrying 1/10[0m
+[0;33mW (5660) WIFI_TIME: Wi-Fi disconnected, retrying 2/10[0m
+[0;33mW (8075) WIFI_TIME: Wi-Fi disconnected, retrying 3/10[0m
+[0;33mW (10490) WIFI_TIME: Wi-Fi disconnected, retrying 4/10[0m
+[0;33mW (12906) WIFI_TIME: Wi-Fi disconnected, retrying 5/10[0m
+[0;33mW (15320) WIFI_TIME: Wi-Fi disconnected, retrying 6/10[0m
+[0;31mE (15826) WIFI_TIME: Skipping NTP because Wi-Fi did not connect[0m
+[0;32mI (15826) GSHEET: Google Sheet logging task started[0m
+[0;32mI (15827) gpio: GPIO[35]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (15890) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;31mE (16979) ACCESS: AS608 not responding - check TX/RX, GND and AS608_BAUD[0m
+[0;32mI (16981) ACCESS: CAM UART1 framed RX started (GPIO32), buffer=18434[0m
+[0;32mI (16983) ACCESS: LD2410C presence=1[0m
+[0;32mI (16989) ACCESS: ============================================[0m
+[0;32mI (16993) ACCESS: SYSTEM READY.[0m
+[0;32mI (16997) ACCESS: ADMIN: * | A:next | B:back/delete | C:select | #:exit[0m
+[0;32mI (17004) ACCESS: ============================================[0m
+[0;32mI (17011) main_task: Returned from app_main()[0m
+[0;33mW (17738) WIFI_TIME: Wi-Fi disconnected, retrying 7/10[0m
+[0;33mW (20156) WIFI_TIME: Wi-Fi disconnected, retrying 8/10[0m
+[0;33mW (22573) WIFI_TIME: Wi-Fi disconnected, retrying 9/10[0m
+[0;33mW (24991) WIFI_TIME: Wi-Fi disconnected, retrying 10/10[0m
+[0;31mE (26133) ACCESS: CAM COMMAND NOT ACKED seq=1 cmd=PRESENCE:1[0m
+[0;31mE (27406) WIFI_TIME: Wi-Fi: FAILED TO CONNECT[0m
+[0;32mI (78430) ACCESS: CAM UART HANDSHAKE PASS[0m
+[0;32mI (78437) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:1:1[0m
+[0;32mI (78444) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (78452) ACCESS: CAM STATUS: FACE_SYNC_END:1:1[0m
+[0;32mI (78452) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (86189) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:2:1[0m
+[0;32mI (86196) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (86203) ACCESS: CAM STATUS: FACE_SYNC_END:2:1[0m
+[0;32mI (86203) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (94277) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:3:1[0m
+[0;32mI (94284) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (94291) ACCESS: CAM STATUS: FACE_SYNC_END:3:1[0m
+[0;32mI (94292) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (102365) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:4:1[0m
+[0;32mI (102372) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (102380) ACCESS: CAM STATUS: FACE_SYNC_END:4:1[0m
+[0;32mI (102380) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (110071) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:5:1[0m
+[0;32mI (110078) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (110085) ACCESS: CAM STATUS: FACE_SYNC_END:5:1[0m
+[0;32mI (110085) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (117221) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:6:1[0m
+[0;32mI (117228) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (117235) ACCESS: CAM STATUS: FACE_SYNC_END:6:1[0m
+[0;32mI (117235) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (125000) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:7:1[0m
+[0;32mI (125007) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (125007) ACCESS: CAM LINK stats pass=20 fail=0 duplicate=0[0m
+[0;32mI (125014) ACCESS: CAM STATUS: FACE_SYNC_END:7:1[0m
+[0;32mI (125014) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (132476) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:8:1[0m
+[0;32mI (132483) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (132491) ACCESS: CAM STATUS: FACE_SYNC_END:8:1[0m
+[0;32mI (132492) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (140627) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:9:1[0m
+[0;32mI (140634) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (140642) ACCESS: CAM STATUS: FACE_SYNC_END:9:1[0m
+[0;32mI (140642) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (141487) ACCESS: LD2410C presence=0[0m
+[0;32mI (141493) ACCESS: CAM COMMAND ACK seq=2 cmd=PRESENCE:0[0m
+[0;32mI (141587) ACCESS: LD2410C presence=1[0m
+[0;32mI (141593) ACCESS: CAM COMMAND ACK seq=3 cmd=PRESENCE:1[0m
+[0;32mI (148552) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:10:1[0m
+[0;32mI (148559) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (148566) ACCESS: CAM STATUS: FACE_SYNC_END:10:1[0m
+[0;32mI (148566) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (149287) ACCESS: LD2410C presence=0[0m
+[0;32mI (149293) ACCESS: CAM COMMAND ACK seq=4 cmd=PRESENCE:0[0m
+[0;32mI (150087) ACCESS: LD2410C presence=1[0m
+[0;32mI (150093) ACCESS: CAM COMMAND ACK seq=5 cmd=PRESENCE:1[0m
+[0;32mI (153287) ACCESS: LD2410C presence=0[0m
+[0;32mI (153293) ACCESS: CAM COMMAND ACK seq=6 cmd=PRESENCE:0[0m
+[0;32mI (154987) ACCESS: LD2410C presence=1[0m
+[0;32mI (154993) ACCESS: CAM COMMAND ACK seq=7 cmd=PRESENCE:1[0m
+[0;32mI (156306) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:11:1[0m
+[0;32mI (156313) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (156320) ACCESS: CAM STATUS: FACE_SYNC_END:11:1[0m
+[0;32mI (156321) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (158287) ACCESS: LD2410C presence=0[0m
+[0;32mI (158293) ACCESS: CAM COMMAND ACK seq=8 cmd=PRESENCE:0[0m
+[0;32mI (159487) ACCESS: LD2410C presence=1[0m
+[0;32mI (159493) ACCESS: CAM COMMAND ACK seq=9 cmd=PRESENCE:1[0m
+[0;32mI (162587) ACCESS: LD2410C presence=0[0m
+[0;32mI (162593) ACCESS: CAM COMMAND ACK seq=10 cmd=PRESENCE:0[0m
+[0;32mI (163372) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:12:1[0m
+[0;32mI (163379) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (163386) ACCESS: CAM STATUS: FACE_SYNC_END:12:1[0m
+[0;32mI (163387) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (165687) ACCESS: LD2410C presence=1[0m
+[0;32mI (165693) ACCESS: CAM COMMAND ACK seq=11 cmd=PRESENCE:1[0m
+[0;32mI (168787) ACCESS: LD2410C presence=0[0m
+[0;32mI (168793) ACCESS: CAM COMMAND ACK seq=12 cmd=PRESENCE:0[0m
+[0;32mI (170787) ACCESS: LD2410C presence=1[0m
+[0;32mI (170793) ACCESS: CAM COMMAND ACK seq=13 cmd=PRESENCE:1[0m
+[0;32mI (172309) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:13:1[0m
+[0;32mI (172316) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (172323) ACCESS: CAM STATUS: FACE_SYNC_END:13:1[0m
+[0;32mI (172324) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (183491) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:14:1[0m
+[0;32mI (183491) ACCESS: CAM LINK stats pass=40 fail=0 duplicate=0[0m
+[0;32mI (183499) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (183507) ACCESS: CAM STATUS: FACE_SYNC_END:14:1[0m
+[0;32mI (183507) ACCESS: FACE ROSTER SYNC PASS count=1[0m

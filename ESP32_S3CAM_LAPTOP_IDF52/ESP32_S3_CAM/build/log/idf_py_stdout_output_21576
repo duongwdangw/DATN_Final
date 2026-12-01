@@ -1,0 +1,1452 @@
+[0;32mI (95) esp_image: segment 0: paddr=00010020 vaddr=3c0b002ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420093e9
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3810,len:0x1870
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xc30
+load:0x403cc700,len:0x2eac
+entry 0x403c9904
+[0;32mI (26) boot: ESP-IDF v5.2.7 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov 11 2026 22:07:18[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v0.2[0m
+[0;32mI (33) boot: efuse block revision: v1.4[0m
+[0;32mI (38) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (43) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (48) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (52) boot: Enabling RNG early entropy source...[0m
+[0;32mI (58) boot: Partition Table:[0m
+[0;32mI (61) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (69) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (76) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (83) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (91) boot: End of partition table[0m
+[0;32mI (95) esp_image: segment 0: paddr=00010020 vaddr=3c0b0020 size=24158h (147800) map[0m
+[0;32mI (130) esp_image: segment 1: paddr=00034180 vaddr=3fc9c100 size=06048h ( 24648) load[0m
+[0;32mI (135) esp_image: segment 2: paddr=0003a1d0 vaddr=40374000 size=05e48h ( 24136) load[0m
+[0;32mI (141) esp_image: segment 3: paddr=00040020 vaddr=42000020 size=aea28h (715304) map[0m
+[0;32mI (270) esp_image: segment 4: paddr=000eea50 vaddr=40379e48 size=121f8h ( 74232) load[0m
+[0;32mI (296) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (297) boot: Disabling RNG early entropy source...[0m
+[0;32mI (297) cpu_start: Multicore app[0m
+[0;32mI (301) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (306) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (312) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (317) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (322) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (328) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (333) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (339) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (344) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (350) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (356) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (361) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (366) esp_psram: Speed: 40MHz[0m
+[0;32mI (1101) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (1110) cpu_start: Pro cpu start user code[0m
+[0;32mI (1110) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (1110) cpu_start: Application information:[0m
+[0;32mI (1110) cpu_start: Project name:     face_cam_s3[0m
+[0;32mI (1110) cpu_start: App version:      1[0m
+[0;32mI (1110) cpu_start: Compile time:     Nov 11 2026 22:07:22[0m
+[0;32mI (1111) cpu_start: ELF file SHA256:  6d2598811...[0m
+[0;32mI (1111) cpu_start: ESP-IDF:          v5.2.7[0m
+[0;32mI (1111) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (1111) cpu_start: Max chip rev:     v0.99 [0m
+[0;32mI (1111) cpu_start: Chip rev:         v0.2[0m
+[0;32mI (1111) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (1112) heap_init: At 3FCA7880 len 00041E90 (263 KiB): RAM[0m
+[0;32mI (1112) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (1112) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (1113) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM[0m
+[0;32mI (1113) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (1114) spi_flash: detected chip: boya[0m
+[0;32mI (1114) spi_flash: flash io: dio[0m
+[0;33mW (1114) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (1115) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (1115) sleep: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (1116) sleep: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (1116) main_task: Started on CPU0[0m
+[0;32mI (1117) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (1118) main_task: Calling app_main()[0m
+[0;32mI (1130) FACE_S3: PSRAM bytes=8388608[0m
+[0;32mI (1131) s3 ll_cam: DMA Channel=0[0m
+[0;32mI (1131) cam_hal: cam init ok[0m
+[0;32mI (1131) sccb: pin_sda 4 pin_scl 5[0m
+[0;32mI (1132) sccb: sccb_i2c_port=1[0m
+[0;32mI (1142) camera: Detected camera at address=0x3c[0m
+[0;32mI (1144) camera: Detected OV3660 camera[0m
+[0;32mI (1144) camera: Camera PID=0x3660 VER=0x00 MIDL=0x00 MIDH=0x00[0m
+[0;32mI (1459) cam_hal: buffer_size: 16384, half_buffer_size: 1024, node_buffer_size: 1024, node_cnt: 16, total_cnt: 60[0m
+[0;32mI (1459) cam_hal: Allocating 61440 Byte frame buffer in PSRAM[0m
+[0;32mI (1459) cam_hal: Allocating 61440 Byte frame buffer in PSRAM[0m
+[0;32mI (1460) cam_hal: cam config ok[0m
+[0;32mI (1473) ov3660: Calculated VCO: 100000000 Hz, PLLCLK: 100000000 Hz, SYSCLK: 25000000 Hz, PCLK: 5000000 Hz[0m
+[0;32mI (1508) pp: pp rom version: e7ae62f[0m
+[0;32mI (1509) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (1511) wifi:wifi driver task: 3fcc8bd0, prio:23, stack:6656, core=0[0m
+[0;32mI (1518) wifi:wifi firmware version: ff41b26[0m
+[0;32mI (1518) wifi:wifi certification version: v7.0[0m
+[0;32mI (1518) wifi:config NVS flash: enabled[0m
+[0;32mI (1519) wifi:config nano formating: disabled[0m
+[0;32mI (1519) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1519) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1519) wifi:Init management short buffer num: 32[0m
+[0;32mI (1519) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1520) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (1520) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1520) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1520) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1521) wifi_init: rx ba win: 6[0m
+[0;32mI (1521) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1521) wifi_init: udp mbox: 6[0m
+[0;32mI (1522) wifi_init: tcp mbox: 6[0m
+[0;32mI (1522) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1522) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1522) wifi_init: tcp mss: 1440[0m
+[0;32mI (1522) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1522) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (1523) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1524) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10[0m
+[0;32mI (1563) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (1605) wifi:mode : sta (e0:72:a1:d6:c7:e0)[0m
+[0;32mI (1606) wifi:enable tsf[0m
+[0;32mI (1608) wifi:Set ps type: 0, coexist: 0[0m
+
+[0;32mI (1610) FACE_S3: ATT evidence enabled; camera settings unchanged[0m
+[0;32mI (1610) FACE_S3: Camera initialized[0m
+[0;32mI (1611) FACE_S3: AI server: http://172.20.10.4:5000/api/frame[0m
+[0;32mI (1616) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1[0m
+[0;32mI (1617) wifi:state: init -> auth (b0)[0m
+[0;32mI (1619) FACE_S3: UART HANDSHAKE PASS[0m
+[0;32mI (1627) wifi:state: auth -> assoc (0)[0m
+[0;32mI (1635) wifi:state: assoc -> run (10)[0m
+[0;31mE (1637) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (1638) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (1639) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;32mI (1689) wifi:connected with Lighthouse, aid = 1, channel 6, BW20, bssid = aa:29:bc:b6:7b:11[0m
+[0;32mI (1689) wifi:security: WPA2-PSK, phy: bgn, rssi: -32, cipher(pairwise:0x3, group:0x3), pmf:0[0m
+[0;32mI (1691) wifi:pm start, type: 0[0m
+
+[0;32mI (1692) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (1692) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (1772) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;31mE (1823) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (1824) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (1824) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1827) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (1828) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (1828) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1830) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (1831) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (1831) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2165) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (2165) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (2166) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2499) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[0;31mE (2500) transport_base: Failed to open a new connection: 32772[0m
+[0;31mE (2500) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;32mI (2694) esp_netif_handlers: sta ip: 172.20.10.2, mask: 255.255.255.240, gw: 172.20.10.1[0m
+[0;32mI (2695) FACE_S3: Camera IP: 172.20.10.2[0m
+[0;32mI (2842) wifi:<ba-add>idx:0 (ifx:0, aa:29:bc:b6:7b:11), tid:0, ssn:3, winSize:64[0m
+[0;33mW (12640) FACE_S3: UART no ACK type=7 seq=3 attempt=1[0m
+[0;33mW (15164) FACE_S3: UART no ACK type=7 seq=3 attempt=2[0m
+[0;33mW (17688) FACE_S3: UART no ACK type=7 seq=3 attempt=3[0m
+[0;31mE (17688) FACE_S3: UART EVENT FAILED seq=3[0m
+[0;33mW (21659) FACE_S3: UART HANDSHAKE attempt=1 failed[0m
+[0;33mW (23491) FACE_S3: UART HANDSHAKE attempt=2 failed[0m
+[0;33mW (25323) FACE_S3: UART HANDSHAKE attempt=3 failed[0m
+[0;33mW (28742) FACE_S3: UART HANDSHAKE attempt=1 failed[0m
+[0;33mW (30574) FACE_S3: UART HANDSHAKE attempt=2 failed[0m
+[0;33mW (32406) FACE_S3: UART HANDSHAKE attempt=3 failed[0m
+[0;32mI (34326) FACE_S3: UART HANDSHAKE PASS[0m
+[0;32mI (34352) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (41480) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (48435) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (55480) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (63185) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (72809) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (80446) HTTP_CLIENT: Connection timed out before data was ready![0m
+[0;32mI (85147) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (92961) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (100129) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (104837) FACE_S3: ATT accepted event=8850f753357cdab941ae9a325b57d1ad id=101 method=RFID[0m
+[0;31mE (105645) transport_base: tcp_write error, errno=Connection reset by peer[0m
+[0;33mW (105645) FACE_S3: ATT upload HTTP=0 err=ESP_FAIL[0m
+[0;33mW (105646) FACE_S3: ATT JPEG unavailable event=8850f753357cdab941ae9a325b57d1ad (attendance retained)[0m
+[0;32mI (107455) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (115952) wifi:[ADDBA]rx delba, code:1, delete tid:0[0m
+[0;32mI (116850) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (118627) FACE_S3: ATT accepted event=d093cf4de32757b6c81f5c2a0c0867e2 id=102 method=RFID[0m
+[0;31mE (118780) transport_base: tcp_write error, errno=Connection reset by peer[0m
+[0;33mW (118781) FACE_S3: ATT upload HTTP=0 err=ESP_FAIL[0m
+[0;33mW (118782) FACE_S3: ATT JPEG unavailable event=d093cf4de32757b6c81f5c2a0c0867e2 (attendance retained)[0m
+[0;33mW (121967) wifi:[ADDBA]rx delba, code:1, delete tid:0[0m
+[0;32mI (124326) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (131401) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (137041) FACE_S3: ATT accepted event=393310019b041d42da092968242e56b7 id=104 method=RFID[0m
+[0;31mE (137391) transport_base: tcp_write error, errno=Connection reset by peer[0m
+[0;33mW (137392) FACE_S3: ATT upload HTTP=0 err=ESP_FAIL[0m
+[0;33mW (137392) FACE_S3: ATT JPEG unavailable event=393310019b041d42da092968242e56b7 (attendance retained)[0m
+[0;32mI (138602) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (146263) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (146600) FACE_S3: ATT accepted event=6a7d532c1961139289787e7849e0b6e0 id=103 method=RFID[0m
+[0;31mE (146915) transport_base: tcp_write error, errno=Connection reset by peer[0m
+[0;33mW (146915) FACE_S3: ATT upload HTTP=0 err=ESP_FAIL[0m
+[0;33mW (146916) FACE_S3: ATT JPEG unavailable event=6a7d532c1961139289787e7849e0b6e0 (attendance retained)[0m
+[0;32mI (149387) FACE_S3: ATT accepted event=a1901f0f4c4a64d8cf6475d2b823d829 id=105 method=RFID[0m
+[0;33mW (149567) FACE_S3: ATT upload HTTP=404 err=ESP_OK[0m
+[0;33mW (149567) FACE_S3: ATT JPEG unavailable event=a1901f0f4c4a64d8cf6475d2b823d829 (attendance retained)[0m
+[0;32mI (154133) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (162819) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (171526) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (178704) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (186351) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (193298) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (202658) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (209779) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (220861) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (227720) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (238378) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (242528) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (250251) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (257622) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (265507) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (272883) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (283332) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (292506) FACE_S3: UART no ACK type=7 seq=98 attempt=1[0m
+[0;33mW (295030) FACE_S3: UART no ACK type=7 seq=98 attempt=2[0m
+[0;33mW (297554) FACE_S3: UART no ACK type=7 seq=98 attempt=3[0m
+[0;31mE (297554) FACE_S3: UART EVENT FAILED seq=98[0m
+[0;33mW (300753) FACE_S3: UART HANDSHAKE attempt=1 failed[0m
+[0;33mW (302585) FACE_S3: UART HANDSHAKE attempt=2 failed[0m
+[0;32mI (303291) FACE_S3: UART HANDSHAKE PASS[0m
+[0;32mI (303321) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (308115) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (316398) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (321616) wifi:[ADDBA]rx delba, code:1, delete tid:0[0m
+[0;32mI (323802) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (327638) wifi:[ADDBA]rx delba, code:1, delete tid:0[0m
+[0;32mI (331113) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (338569) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (347329) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (356896) FACE_S3: UART no ACK type=7 seq=23 attempt=1[0m
+[0;33mW (359420) FACE_S3: UART no ACK type=7 seq=23 attempt=2[0m
+[0;33mW (361944) FACE_S3: UART no ACK type=7 seq=23 attempt=3[0m
+[0;31mE (361944) FACE_S3: UART EVENT FAILED seq=23[0m
+[0;33mW (364908) FACE_S3: UART HANDSHAKE attempt=1 failed[0m
+[0;33mW (366740) FACE_S3: UART HANDSHAKE attempt=2 failed[0m
+[0;32mI (366746) FACE_S3: UART HANDSHAKE PASS[0m
+[0;32mI (366772) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (370885) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (378354) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (385370) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (392589) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (402156) FACE_S3: UART no ACK type=7 seq=17 attempt=1[0m
+[0;33mW (402164) FACE_S3: UART recovered seq=17 attempt=2[0m
+[0;32mI (402178) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (407236) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (415630) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (425707) FACE_S3: UART no ACK type=7 seq=26 attempt=1[0m
+[0;33mW (428231) FACE_S3: UART no ACK type=7 seq=26 attempt=2[0m
+[0;33mW (430755) FACE_S3: UART no ACK type=7 seq=26 attempt=3[0m
+[0;31mE (430755) FACE_S3: UART EVENT FAILED seq=26[0m
+[0;33mW (433375) FACE_S3: UART HANDSHAKE attempt=1 failed[0m
+[0;33mW (435207) FACE_S3: UART HANDSHAKE attempt=2 failed[0m
+[0;33mW (437039) FACE_S3: UART HANDSHAKE attempt=3 failed[0m
+[0;32mI (438704) FACE_S3: UART HANDSHAKE PASS[0m
+[0;32mI (438728) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (444313) FACE_S3: ATT accepted event=50c9fecbe771cbbaf7797edaf7f73c2c id=101 method=FINGER[0m
+[0;31mE (444690) transport_base: tcp_write error, errno=Connection reset by peer[0m
+[0;33mW (444691) FACE_S3: ATT upload HTTP=0 err=ESP_FAIL[0m
+[0;33mW (444693) FACE_S3: ATT JPEG unavailable event=50c9fecbe771cbbaf7797edaf7f73c2c (attendance retained)[0m
+[0;32mI (446044) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (453931) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (461165) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (469129) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (476532) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (483509) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (491197) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (498399) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (505811) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (512856) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (520387) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (528193) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (535340) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (542712) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (550292) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (557847) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (565647) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (574251) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (577468) wifi:[ADDBA]rx delba, code:1, delete tid:0[0m
+[0;32mI (583061) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (594360) FACE_S3: UART no ACK type=7 seq=62 attempt=1[0m
+[0;33mW (596884) FACE_S3: UART no ACK type=7 seq=62 attempt=2[0m
+[0;33mW (599408) FACE_S3: UART no ACK type=7 seq=62 attempt=3[0m
+[0;31mE (599408) FACE_S3: UART EVENT FAILED seq=62[0m
+[0;33mW (602178) FACE_S3: UART HANDSHAKE attempt=1 failed[0m
+[0;33mW (604010) FACE_S3: UART HANDSHAKE attempt=2 failed[0m
+[0;33mW (605842) FACE_S3: UART HANDSHAKE attempt=3 failed[0m
+[0;33mW (610058) FACE_S3: UART HANDSHAKE attempt=1 failed[0m
+[0;32mI (610064) FACE_S3: UART HANDSHAKE PASS[0m
+[0;32mI (610088) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (615602) wifi:[ADDBA]rx delba, code:1, delete tid:0[0m
+[0;32mI (616220) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (623813) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (631082) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (638251) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (645421) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (653824) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (660982) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (668215) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (677478) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (684514) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (692424) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (699899) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (706994) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (711230) FACE_S3: FACE UART ACK id=101 bytes=18432[0m
+[0;32mI (711258) FACE_S3: ATT accepted event=c56cb341f41446a6c463164221bcdc66 id=101 method=FACE[0m
+[0;31mE (711288) transport_base: tcp_write error, errno=Connection reset by peer[0m
+[0;33mW (711289) FACE_S3: ATT upload HTTP=0 err=ESP_FAIL[0m
+[0;33mW (711290) FACE_S3: ATT JPEG unavailable event=c56cb341f41446a6c463164221bcdc66 (attendance retained)[0m
+[0;32mI (714855) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (722318) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (729563) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (739320) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (746422) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (753868) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (761098) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (768221) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (775551) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (785923) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (793394) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (800647) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (808456) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (816468) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (823295) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (830619) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (837839) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (845294) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (852676) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (859902) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (867739) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (874947) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (882408) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (889623) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (898549) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (905421) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (912191) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (919451) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (926969) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (934727) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (941931) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (949557) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (957240) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (965225) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (972598) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (979869) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (987237) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (994398) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1001781) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1009360) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1017351) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1024543) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1032192) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1039752) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1047557) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1054710) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1061996) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1069215) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;31mE (1073537) transport_base: tcp_read error, errno=Connection reset by peer[0m
+[0;31mE (1079544) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1079545) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1079545) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1084550) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1084551) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1084551) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1089556) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1089557) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1089557) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1094892) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1094893) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1094893) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1100900) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1100901) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1100901) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1105906) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1105907) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1105907) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1110912) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1110913) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1110913) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1116248) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1116249) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1116249) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1122255) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1122256) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1122256) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1127261) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1127262) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1127262) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1132267) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1132268) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1132268) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1137603) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1137604) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1137604) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1143611) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1143612) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1143612) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1148617) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1148618) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1148618) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1153623) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1153624) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1153624) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1158959) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1158960) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1158960) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1164966) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1164967) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1164967) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1169972) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1169973) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1169973) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1174978) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1174979) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1174979) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1180314) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1180315) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1180315) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1186321) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1186322) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1186322) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1191327) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1191328) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1191328) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1196333) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1196334) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1196334) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1201669) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1201670) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1201670) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1207677) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1207678) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1207678) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1212683) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1212684) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1212684) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1217689) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1217690) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1217690) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1223024) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1223025) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1223025) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1229031) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1229032) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1229032) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1234037) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1234038) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1234038) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1239043) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1239044) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1239044) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1244378) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1244379) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1244379) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1250385) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1250386) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1250386) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1255391) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1255392) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1255392) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1260397) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1260398) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1260398) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1265732) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1265733) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1265733) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1271739) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1271740) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1271740) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1276745) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1276746) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1276746) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1281751) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1281752) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1281752) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1287087) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1287088) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1287088) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1293095) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1293096) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1293096) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1298101) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1298102) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1298102) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1303107) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1303108) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1303108) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1308443) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1308444) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1308444) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1314450) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1314451) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1314451) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1319456) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1319457) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1319457) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1324462) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1324463) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1324463) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1329798) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1329799) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1329799) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1335805) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1335806) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1335806) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1340811) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1340812) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1340812) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1345817) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1345818) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1345818) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1351153) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1351154) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1351154) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1357161) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1357162) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1357162) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1362167) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1362168) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1362168) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1367173) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1367174) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1367174) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1372509) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1372510) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1372510) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1378517) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1378518) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1378518) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1383523) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1383524) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1383524) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1388529) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1388530) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1388530) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1393865) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1393866) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1393866) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1399872) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1399873) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1399873) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1404878) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1404879) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1404879) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1409884) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1409885) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1409885) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1415220) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1415221) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1415221) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1421228) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1421229) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1421229) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1426234) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1426235) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1426235) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1431240) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1431241) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1431241) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1436576) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1436577) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1436577) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1442583) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1442584) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1442584) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1447589) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1447590) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1447590) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1452595) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1452596) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1452596) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1457931) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1457932) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1457932) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1463939) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1463940) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1463940) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1468945) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1468946) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1468946) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1473951) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1473952) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1473952) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1479287) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1479288) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1479288) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1485294) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1485295) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1485295) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1490300) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1490301) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1490301) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1495306) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1495307) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1495307) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1500641) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1500642) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1500642) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1506648) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1506649) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1506649) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1511654) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1511655) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1511655) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1516660) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1516661) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1516661) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1521995) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1521996) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1521996) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1528002) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1528003) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1528003) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1533008) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1533009) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1533009) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1538014) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1538015) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1538015) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1543350) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1543351) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1543351) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1549357) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1549358) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1549358) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1554363) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1554364) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1554364) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1559369) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1559370) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1559370) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1564704) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1564705) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1564705) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1570711) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1570712) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1570712) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1575717) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1575718) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1575718) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1580723) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1580724) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1580724) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1586059) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1586060) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1586060) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1592066) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1592067) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1592067) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1597072) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1597073) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1597073) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1602078) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1602079) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1602079) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1607413) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1607414) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1607414) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1613420) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1613421) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1613421) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1618426) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1618427) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1618427) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1623432) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1623433) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1623433) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1628768) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1628769) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1628769) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1634775) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1634776) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1634776) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1639781) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1639782) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1639782) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1644787) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1644788) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1644788) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1650123) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1650124) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1650124) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1656130) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1656131) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1656131) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1661136) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1661137) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1661137) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1666142) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1666143) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1666143) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1671477) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1671478) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1671478) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1677484) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1677485) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1677486) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (1677934) FACE_S3: UART no ACK type=7 seq=189 attempt=1[0m
+[0;33mW (1677942) FACE_S3: UART no ACK type=7 seq=189 attempt=2[0m
+[0;33mW (1677950) FACE_S3: UART no ACK type=7 seq=189 attempt=3[0m
+[0;31mE (1677950) FACE_S3: UART EVENT FAILED seq=189[0m
+[0;33mW (1686827) FACE_S3: UART HANDSHAKE attempt=1 failed[0m
+[0;32mI (1686833) FACE_S3: UART HANDSHAKE PASS[0m
+[0;32mI (1686855) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1692386) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1699554) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1704125) FACE_S3: ATT accepted event=44542a413ed02055be2af831ab193e83 id=104 method=RFID[0m
+[0;32mI (1707026) FACE_S3: ATT JPEG saved event=44542a413ed02055be2af831ab193e83 id=104 method=RFID bytes=11677[0m
+[0;32mI (1707273) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1714534) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1718155) FACE_S3: ATT accepted event=05a9d5bfb868b6a84112a68a00a15ed4 id=105 method=RFID[0m
+[0;32mI (1721075) FACE_S3: ATT accepted event=029c3c4e965b664ab94ac58c3c949cc4 id=103 method=RFID[0m
+[0;32mI (1721786) FACE_S3: ATT JPEG saved event=05a9d5bfb868b6a84112a68a00a15ed4 id=105 method=RFID bytes=12090[0m
+[0;32mI (1722665) FACE_S3: ATT JPEG saved event=029c3c4e965b664ab94ac58c3c949cc4 id=103 method=RFID bytes=11629[0m
+[0;32mI (1722809) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1730384) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (1736435) wifi:[ADDBA]rx delba, code:1, delete tid:0[0m
+[0;32mI (1737768) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1746061) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1755136) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (1759510) wifi:[ADDBA]rx delba, code:1, delete tid:0[0m
+[0;32mI (1762494) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1770109) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1777449) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1785099) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1793018) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1799806) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1801891) FACE_S3: ATT accepted event=f2763b110ff02cc4901d4d08710d6dbb id=102 method=RFID[0m
+[0;32mI (1802321) FACE_S3: ATT JPEG saved event=f2763b110ff02cc4901d4d08710d6dbb id=102 method=RFID bytes=11311[0m
+[0;32mI (1804411) FACE_S3: ATT accepted event=f903daa875d5c27b19505d53b2a675cc id=101 method=RFID[0m
+[0;32mI (1805103) FACE_S3: ATT JPEG saved event=f903daa875d5c27b19505d53b2a675cc id=101 method=RFID bytes=11369[0m
+[0;32mI (1807520) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1814858) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1824381) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1832667) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;33mW (1834762) wifi:[ADDBA]rx delba, code:1, delete tid:0[0m
+[0;33mW (1837770) wifi:[ADDBA]rx delba, code:1, delete tid:0[0m
+[0;32mI (1839660) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1847314) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1854433) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1862188) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1869366) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1877221) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1885376) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1893407) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1901857) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;32mI (1909760) FACE_S3: FACE roster synchronized: 1 IDs[0m
+[0;31mE (1914421) transport_base: tcp_read error, errno=Connection reset by peer[0m
+[0;31mE (1919757) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1919758) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1919758) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1925765) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1925766) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1925766) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1930771) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1930772) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1930772) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1935777) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1935778) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1935778) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1941113) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1941114) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1941114) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1947121) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1947122) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1947122) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1952127) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1952128) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1952128) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1957133) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1957134) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1957134) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1962468) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1962469) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1962469) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1968476) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1968477) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1968477) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1973482) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1973483) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1973483) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1978488) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1978489) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1978489) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1983824) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1983825) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1983825) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1989832) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1989833) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1989833) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1994838) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1994839) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1994839) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (1999844) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (1999845) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (1999845) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2005180) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2005181) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2005181) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2011187) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2011188) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2011188) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2016193) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2016194) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2016194) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2021199) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2021200) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2021200) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2026535) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2026536) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2026536) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2032542) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2032543) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2032543) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2037548) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2037549) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2037549) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2042554) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2042555) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2042555) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2047889) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2047890) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2047890) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2053896) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2053897) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2053897) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2058902) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2058903) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2058903) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2063908) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2063909) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2063909) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2069244) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2069245) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2069245) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2075251) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2075252) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2075252) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2080257) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2080258) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2080258) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2085263) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2085264) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2085264) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2090599) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2090600) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2090600) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2096606) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2096607) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2096607) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2101612) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2101613) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2101613) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2106618) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2106619) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2106619) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2111954) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2111955) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2111955) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2117962) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2117963) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2117963) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2122968) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2122969) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2122969) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2127974) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2127975) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2127975) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2133310) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2133311) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2133311) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2139318) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2139319) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2139319) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2144324) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2144325) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2144325) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2149330) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2149331) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2149331) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2154667) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2154668) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2154668) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2160674) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2160675) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2160675) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2165680) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2165681) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2165681) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2170686) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2170687) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2170687) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2176022) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2176023) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2176023) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2182029) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2182030) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2182030) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2187035) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2187036) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2187036) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2192041) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2192042) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2192042) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2197376) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2197377) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2197377) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2203383) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2203384) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2203384) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2208389) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2208390) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2208390) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2213395) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2213396) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2213396) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2218731) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2218732) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2218732) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2224738) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2224739) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2224739) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2229744) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2229745) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2229745) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2234750) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2234751) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2234751) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2240086) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2240087) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2240087) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2246094) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2246095) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2246095) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2251100) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2251101) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2251101) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2256106) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2256107) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2256107) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2261442) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2261443) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2261443) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2267449) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2267450) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2267450) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2272455) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2272456) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2272456) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2277461) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2277462) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2277462) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2282797) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2282798) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2282798) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2288804) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2288805) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2288805) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2293810) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2293811) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2293811) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2298816) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2298817) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2298817) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2304152) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2304153) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2304153) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2310159) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2310160) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2310160) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2315165) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2315166) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2315166) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2320171) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2320172) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2320172) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2325506) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2325507) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2325507) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2331514) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2331515) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2331515) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2336520) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2336521) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2336521) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2341526) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2341527) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2341527) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2346862) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2346863) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2346863) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2352870) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2352871) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2352871) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2357876) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2357877) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2357877) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2362882) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2362883) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2362883) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2368218) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2368219) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2368219) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2374225) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2374226) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2374226) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2379232) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2379233) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2379233) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2384238) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2384239) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2384239) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2389574) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2389575) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2389575) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2395581) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2395582) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2395582) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2400587) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2400588) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2400588) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2405593) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2405594) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2405594) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2410929) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2410930) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2410930) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2416936) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2416937) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2416937) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2421942) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2421943) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2421943) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2426948) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2426949) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2426949) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2432284) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2432285) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2432285) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2438291) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2438292) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2438292) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2443297) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2443298) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2443298) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2448303) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2448304) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2448304) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2453639) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2453640) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2453640) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2459646) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2459647) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2459647) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2464652) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2464653) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2464653) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2469658) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2469659) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2469659) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2474994) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2474995) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2474995) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2481001) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2481002) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2481002) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2486007) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2486008) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2486008) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2491013) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2491014) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2491014) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2496349) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2496350) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2496350) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2502356) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2502357) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2502357) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2507362) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2507363) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2507363) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2512368) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2512369) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2512369) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2517703) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2517704) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2517704) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2523710) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2523711) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2523711) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2528716) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2528717) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2528717) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2533722) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2533723) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2533723) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2539058) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2539059) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2539059) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2545065) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2545066) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2545066) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2550071) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2550072) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2550072) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2555077) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2555078) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2555078) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2560413) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2560414) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2560414) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2566420) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2566421) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2566421) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2571426) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2571427) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2571427) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2576432) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2576433) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2576433) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2581768) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2581769) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2581769) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2587776) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2587777) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2587777) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2592782) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2592783) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2592783) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2597788) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2597789) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2597789) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2603124) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2603125) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2603125) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2609131) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2609132) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2609132) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2614137) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2614138) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2614138) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2619143) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2619144) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2619144) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2624479) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2624480) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2624480) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2630487) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2630488) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2630488) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2635493) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2635494) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2635494) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2640499) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2640500) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2640500) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2645834) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2645835) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2645835) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2651841) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2651842) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2651842) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2656847) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2656848) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2656848) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2661853) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2661854) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2661854) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2667189) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2667190) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2667190) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2673196) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2673197) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2673197) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2678202) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2678203) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2678203) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2683208) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2683209) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2683209) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2688544) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2688545) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2688545) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2694551) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2694552) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2694552) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2699557) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2699558) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2699558) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2704563) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2704564) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2704564) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2709899) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2709900) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2709900) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2715906) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2715907) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2715907) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2720912) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2720913) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2720913) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2725918) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2725919) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2725919) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2731253) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2731254) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2731254) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2737260) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2737261) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2737261) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2742266) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2742267) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2742267) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2747272) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2747273) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2747273) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2752608) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2752609) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2752609) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2758615) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2758616) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2758616) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2763621) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2763622) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2763622) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2768627) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2768628) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2768628) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2773963) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2773964) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2773964) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2779970) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2779971) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2779971) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2784976) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2784977) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2784977) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2789982) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2789983) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2789983) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2795317) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2795318) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2795318) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2801324) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2801325) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2801325) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2806330) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2806331) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2806331) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2811336) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2811337) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2811337) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2816671) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2816672) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2816672) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2822678) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2822679) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2822679) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2827684) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2827685) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2827685) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2832690) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2832691) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2832691) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2838026) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2838027) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2838027) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2844033) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2844034) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2844034) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2849039) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2849040) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2849040) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2854045) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2854046) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2854046) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2859380) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2859381) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2859381) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2865387) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2865388) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2865388) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2870393) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2870394) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2870394) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2875399) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2875400) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2875400) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2880734) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2880735) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2880735) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2886741) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2886742) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2886742) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2891747) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2891748) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2891748) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2896753) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2896754) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2896754) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2902089) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2902090) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2902090) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2908096) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2908097) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2908097) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2913102) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2913103) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2913103) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2918108) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2918109) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2918109) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2923444) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2923445) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2923445) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2929451) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2929452) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2929452) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2934457) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2934458) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2934458) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2939463) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2939464) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2939464) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2944798) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2944799) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2944799) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2950806) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2950807) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2950807) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2955812) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2955813) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2955813) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2960818) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2960819) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2960819) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2966154) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2966155) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2966155) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2972161) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2972162) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2972162) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2977167) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2977168) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2977168) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2982173) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2982174) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2982174) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2987509) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2987510) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2987510) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2993517) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2993518) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2993518) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (2998523) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (2998524) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (2998524) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3003529) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3003530) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3003530) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3008865) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3008866) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3008866) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3014872) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3014873) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3014873) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3019878) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3019879) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3019879) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3024884) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3024885) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3024885) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3030220) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3030221) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3030221) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3036228) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3036229) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3036229) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3041234) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3041235) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3041235) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3046240) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3046241) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3046241) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3051575) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3051576) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3051576) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3057582) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3057583) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3057583) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3062588) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3062589) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3062589) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3067594) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3067595) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3067595) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3072930) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3072931) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3072931) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3078937) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3078938) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3078938) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3083943) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3083944) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3083944) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3088949) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3088950) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3088950) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3094284) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3094285) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3094285) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3100291) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3100292) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3100292) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3105297) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3105298) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3105298) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3110303) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3110304) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3110304) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3115639) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3115640) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3115640) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3121646) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3121647) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3121647) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3126652) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3126653) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3126653) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3131658) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3131659) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3131659) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3136993) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3136994) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3136994) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3143000) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3143001) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3143001) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3148006) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3148007) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3148007) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3153012) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3153013) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (3153013) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;31mE (3158348) esp-tls: [sock=54] select() timeout[0m
+[0;31mE (3158349) transport_base: Failed to open a new connection: 32774[0m
+[0;31mE (315

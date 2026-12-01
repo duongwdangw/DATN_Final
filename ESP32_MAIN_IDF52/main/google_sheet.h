@@ -3,47 +3,28 @@
 
 #include <stdbool.h>
 
-/*
- * Must be called ONCE from app_main(), before any attendance events can
- * happen (i.e. before xTaskCreate for rfid_task/fingerprint_task/cam_task,
- * or at least before the first grant() can fire). It is fine to call this
- * before Wi-Fi finishes connecting - it only creates a queue and a
- * background task; no network I/O happens until a record is queued.
- *
- * Returns false if the queue/task could not be created (out of memory) -
- * in that case google_sheet_log_attendance() will log a warning and drop
- * every record instead of crashing anything.
- */
+/* Feature marker used by main.c to enable EventID-aware attendance. */
+#define GOOGLE_SHEET_EVENT_ID_API 1
+#define GSHEET_EVENT_ID_LEN 32
+
+/* Call once in app_main() before starting attendance tasks.
+ * Creates a queue and a dedicated HTTPS task; performs no network I/O.
+ * Returns false if initialization fails. */
 bool google_sheet_init(void);
 
-/*
- * Queues one attendance record to be sent to the Google Apps Script Web
- * App in the background, on a dedicated task with its own large stack.
- *
- * IMPORTANT: this function does NOT perform any network I/O itself and
- * does NOT block - it only copies a small fixed-size struct into a queue
- * and returns immediately. This makes it safe to call directly from
- * grant() in main.c, from any of rfid_task / fingerprint_task / cam_task,
- * all of which have small stacks (3-4 KB) that must never be used to run
- * an HTTPS/TLS request (an HTTPS request through esp_http_client +
- * esp-tls + mbedtls needs several KB of stack for the TLS handshake and
- * certificate-bundle verification alone - doing that on those small
- * stacks previously caused a stack overflow that corrupted unrelated
- * memory and crashed the whole device).
- *
- *   id     -> employee ID as typed/scanned (e.g. "101")
- *   method -> "RFID", "FINGER", or "FACE"
- *   device -> free-text device/station name, e.g. "ESP32-GATE-1"
- *
- * Returns true if the record was queued (this does NOT yet mean it was
- * successfully sent - that happens later, in the background; check
- * ESP_LOG output tag "GSHEET" for the actual send result). Returns false
- * if google_sheet_init() was never called, id/method is NULL, or the
- * internal queue is momentarily full (e.g. long Wi-Fi outage with many
- * pending events) - in every failure case the record is simply dropped,
- * it never blocks or crashes the caller.
- */
+/* Legacy API: queues a record without an EventID.
+ * No network I/O, no waiting, copies all arguments into the queue. */
 bool google_sheet_log_attendance(const char *id, const char *method,
-                                  const char *device);
+                                 const char *device);
 
-#endif
+/* New API used by grant_impl() in main.c.
+ * event_id must be exactly 32 lowercase hexadecimal characters (128 bits).
+ * The SAME event ID is used by S3-CAM and Google Sheets.
+ * Returns true only when queued, NOT when Google confirms the write.
+ * Returns false on invalid parameters, no queue or full queue.
+ * Never blocks the caller; caller retains local authentication result. */
+bool google_sheet_log_attendance_event(const char *id, const char *method,
+                                       const char *device,
+                                       const char *event_id);
+
+#endif /* GOOGLE_SHEET_H */
