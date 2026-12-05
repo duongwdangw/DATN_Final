@@ -1,0 +1,442 @@
+�x�x��x�x�x�xx�xz�ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15632
+ho 0 tail 12 room 4
+load:0x40080400,len:4
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (31) boot: ESP-IDF v5.2.7 2nd stage bootloader[0m
+[0;32mI (31) boot: compile time Oct 15 2026 22:12:24[0m
+[0;32mI (31) boot: Multicore bootloader[0m
+[0;32mI (35) boot: chip revision: v3.1[0m
+[0;32mI (39) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (44) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (48) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (53) boot: Enabling RNG early entropy source...[0m
+[0;32mI (58) boot: Partition Table:[0m
+[0;32mI (62) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (69) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (77) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (84) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (92) boot: End of partition table[0m
+[0;32mI (96) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=34348h (213832) map[0m
+[0;32mI (178) esp_image: segment 1: paddr=00044370 vaddr=3ffb0000 size=043c0h ( 17344) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00048738 vaddr=40080000 size=078e0h ( 30944) load[0m
+[0;32mI (197) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=b04bch (722108) map[0m
+[0;32mI (444) esp_image: segment 4: paddr=001004e4 vaddr=400878e0 size=12f54h ( 77652) load[0m
+[0;32mI (488) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (488) boot: Disabling RNG early entropy source...[0m
+[0;32mI (500) cpu_start: Multicore app[0m
+[0;32mI (509) cpu_start: Pro cpu start user code[0m
+[0;32mI (509) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (509) cpu_start: Application information:[0m
+[0;32mI (512) cpu_start: Project name:     esp32main[0m
+[0;32mI (518) cpu_start: App version:      ad6a109-dirty[0m
+[0;32mI (523) cpu_start: Compile time:     Dec  5 2026 12:07:51[0m
+[0;32mI (529) cpu_start: ELF file SHA256:  d7c6f95bc...[0m
+[0;32mI (535) cpu_start: ESP-IDF:          v5.2.7[0m
+[0;32mI (539) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (544) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (549) cpu_start: Chip rev:         v3.1[0m
+[0;32mI (554) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (561) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (567) heap_init: At 3FFCFCD8 len 00010328 (64 KiB): DRAM[0m
+[0;32mI (573) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (579) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (586) heap_init: At 4009A834 len 000057CC (21 KiB): IRAM[0m
+[0;32mI (593) spi_flash: detected chip: generic[0m
+[0;32mI (597) spi_flash: flash io: dio[0m
+[0;32mI (601) main_task: Started on CPU0[0m
+[0;32mI (605) main_task: Calling app_main()[0m
+[0;32mI (609) gpio: GPIO[5]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (638) WIFI_TIME: Initializing Wi-Fi + NTP...[0m
+[0;32mI (643) wifi:wifi driver task: 3ffd94cc, prio:23, stack:6656, core=0[0m
+[0;32mI (653) wifi:wifi firmware version: ff41b26[0m
+[0;32mI (653) wifi:wifi certification version: v7.0[0m
+[0;32mI (653) wifi:config NVS flash: enabled[0m
+[0;32mI (654) wifi:config nano formating: disabled[0m
+[0;32mI (658) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (663) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (667) wifi:Init management short buffer num: 32[0m
+[0;32mI (671) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (675) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (679) wifi:Init static rx buffer num: 10[0m
+[0;32mI (683) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (688) wifi_init: rx ba win: 6[0m
+[0;32mI (691) wifi_init: tcpip mbox: 32[0m
+[0;32mI (695) wifi_init: udp mbox: 6[0m
+[0;32mI (698) wifi_init: tcp mbox: 6[0m
+[0;32mI (702) wifi_init: tcp tx win: 5760[0m
+[0;32mI (706) wifi_init: tcp rx win: 5760[0m
+[0;32mI (710) wifi_init: tcp mss: 1440[0m
+[0;32mI (714) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (719) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (724) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (790) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (868) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (883) wifi:mode : sta (20:e7:c8:68:95:7c)[0m
+[0;32mI (884) wifi:enable tsf[0m
+[0;32mI (886) WIFI_TIME: Connecting to Wi-Fi: Lighthouse[0m
+[0;32mI (1678) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1[0m
+[0;32mI (1679) wifi:state: init -> auth (b0)[0m
+[0;32mI (1690) wifi:state: auth -> assoc (0)[0m
+[0;32mI (1700) wifi:state: assoc -> run (10)[0m
+[0;32mI (1747) wifi:connected with Lighthouse, aid = 3, channel 6, BW20, bssid = 2a:51:e3:e4:de:4b[0m
+[0;32mI (1748) wifi:security: WPA2-PSK, phy: bgn, rssi: -21, cipher(pairwise:0x3, group:0x3), pmf:0[0m
+[0;32mI (1802) wifi:pm start, type: 1[0m
+
+[0;32mI (1803) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (1809) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (2807) esp_netif_handlers: sta ip: 172.20.10.3, mask: 255.255.255.240, gw: 172.20.10.1[0m
+[0;32mI (2807) WIFI_TIME: Wi-Fi OK, IP: 172.20.10.3[0m
+[0;32mI (6550) wifi:<ba-add>idx:0 (ifx:0, 2a:51:e3:e4:de:4b), tid:0, ssn:2, winSize:64[0m
+[0;31mE (18061) WIFI_TIME: NTP: TIMEOUT, time not synced[0m
+[0;31mE (18061) WIFI_TIME: Skipping NTP because time sync failed[0m
+[0;32mI (18062) GSHEET: Google Sheet logging task started[0m
+[0;32mI (18067) gpio: GPIO[35]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (18130) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (18443) ACCESS: AS608 online, template capacity: 300[0m
+[0;32mI (18444) ACCESS: CAM UART1 framed RX started (GPIO32), buffer=18434[0m
+[0;32mI (18445) ACCESS: LD2410C presence=1[0m
+[0;32mI (18454) ACCESS: ============================================[0m
+[0;32mI (18455) ACCESS: SYSTEM READY.[0m
+[0;32mI (18459) ACCESS: ADMIN: * | A:next | B:back/delete | C:select | #:exit[0m
+[0;32mI (18467) ACCESS: ============================================[0m
+[0;32mI (18473) main_task: Returned from app_main()[0m
+[0;32mI (18848) ACCESS: CAM UART HANDSHAKE PASS[0m
+[0;32mI (18856) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:41:1[0m
+[0;32mI (18863) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (18870) ACCESS: CAM STATUS: FACE_SYNC_END:41:1[0m
+[0;32mI (18870) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (18901) ACCESS: CAM COMMAND ACK seq=1 cmd=PRESENCE:1[0m
+[0;32mI (18978) ACCESS: CAM STATUS: ATT_READY:0922ef2eb5a01f87[0m
+[0;32mI (18979) ACCESS: ATT evidence capability ready[0m
+[0;32mI (25910) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:42:1[0m
+[0;32mI (25917) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (25924) ACCESS: CAM STATUS: FACE_SYNC_END:42:1[0m
+[0;32mI (25924) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (33251) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:43:1[0m
+[0;32mI (33258) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (33265) ACCESS: CAM STATUS: FACE_SYNC_END:43:1[0m
+[0;32mI (33265) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (40569) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:44:1[0m
+[0;32mI (40576) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (40583) ACCESS: CAM STATUS: FACE_SYNC_END:44:1[0m
+[0;32mI (40584) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (47401) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:45:1[0m
+[0;32mI (47408) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (47415) ACCESS: CAM STATUS: FACE_SYNC_END:45:1[0m
+[0;32mI (47415) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (54414) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:46:1[0m
+[0;32mI (54421) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (54428) ACCESS: CAM STATUS: FACE_SYNC_END:46:1[0m
+[0;32mI (54428) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (61326) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:47:1[0m
+[0;32mI (61327) ACCESS: CAM LINK stats pass=20 fail=0 duplicate=0[0m
+[0;32mI (61333) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (61340) ACCESS: CAM STATUS: FACE_SYNC_END:47:1[0m
+[0;32mI (61340) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (68621) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:48:1[0m
+[0;32mI (68628) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (68635) ACCESS: CAM STATUS: FACE_SYNC_END:48:1[0m
+[0;32mI (68635) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (75903) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:49:1[0m
+[0;32mI (75909) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (75916) ACCESS: CAM STATUS: FACE_SYNC_END:49:1[0m
+[0;32mI (75917) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (82929) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:50:1[0m
+[0;32mI (82936) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (82944) ACCESS: CAM STATUS: FACE_SYNC_END:50:1[0m
+[0;32mI (82944) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (90018) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:51:1[0m
+[0;32mI (90025) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (90032) ACCESS: CAM STATUS: FACE_SYNC_END:51:1[0m
+[0;32mI (90032) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (97159) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:52:1[0m
+[0;32mI (97166) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (97173) ACCESS: CAM STATUS: FACE_SYNC_END:52:1[0m
+[0;32mI (97174) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:7172
+load:0x40078000,len:15632
+ho 0 tail 12 room 4
+load:0x40080400,len:4
+load:0x40080404,len:3904
+entry 0x40080640
+[0;32mI (31) boot: ESP-IDF v5.2.7 2nd stage bootloader[0m
+[0;32mI (31) boot: compile time Oct 15 2026 22:12:24[0m
+[0;32mI (31) boot: Multicore bootloader[0m
+[0;32mI (35) boot: chip revision: v3.1[0m
+[0;32mI (39) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (44) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (48) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (53) boot: Enabling RNG early entropy source...[0m
+[0;32mI (58) boot: Partition Table:[0m
+[0;32mI (62) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (69) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (77) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (84) boot:  2 factory          factory app      00 00 00010000 00177000[0m
+[0;32mI (92) boot: End of partition table[0m
+[0;32mI (96) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=34348h (213832) map[0m
+[0;32mI (178) esp_image: segment 1: paddr=00044370 vaddr=3ffb0000 size=043c0h ( 17344) load[0m
+[0;32mI (184) esp_image: segment 2: paddr=00048738 vaddr=40080000 size=078e0h ( 30944) load[0m
+[0;32mI (197) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=b04bch (722108) map[0m
+[0;32mI (444) esp_image: segment 4: paddr=001004e4 vaddr=400878e0 size=12f54h ( 77652) load[0m
+[0;32mI (488) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (488) boot: Disabling RNG early entropy source...[0m
+[0;32mI (500) cpu_start: Multicore app[0m
+[0;32mI (509) cpu_start: Pro cpu start user code[0m
+[0;32mI (509) cpu_start: cpu freq: 240000000 Hz[0m
+[0;32mI (509) cpu_start: Application information:[0m
+[0;32mI (512) cpu_start: Project name:     esp32main[0m
+[0;32mI (518) cpu_start: App version:      ad6a109-dirty[0m
+[0;32mI (523) cpu_start: Compile time:     Dec  5 2026 12:07:51[0m
+[0;32mI (529) cpu_start: ELF file SHA256:  d7c6f95bc...[0m
+[0;32mI (535) cpu_start: ESP-IDF:          v5.2.7[0m
+[0;32mI (539) cpu_start: Min chip rev:     v0.0[0m
+[0;32mI (544) cpu_start: Max chip rev:     v3.99 [0m
+[0;32mI (549) cpu_start: Chip rev:         v3.1[0m
+[0;32mI (554) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (561) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (567) heap_init: At 3FFCFCD8 len 00010328 (64 KiB): DRAM[0m
+[0;32mI (573) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (579) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (586) heap_init: At 4009A834 len 000057CC (21 KiB): IRAM[0m
+[0;32mI (593) spi_flash: detected chip: generic[0m
+[0;32mI (597) spi_flash: flash io: dio[0m
+[0;32mI (601) main_task: Started on CPU0[0m
+[0;32mI (605) main_task: Calling app_main()[0m
+[0;32mI (609) gpio: GPIO[5]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (638) WIFI_TIME: Initializing Wi-Fi + NTP...[0m
+[0;32mI (643) wifi:wifi driver task: 3ffd94cc, prio:23, stack:6656, core=0[0m
+[0;32mI (653) wifi:wifi firmware version: ff41b26[0m
+[0;32mI (653) wifi:wifi certification version: v7.0[0m
+[0;32mI (654) wifi:config NVS flash: enabled[0m
+[0;32mI (654) wifi:config nano formating: disabled[0m
+[0;32mI (658) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (663) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (667) wifi:Init management short buffer num: 32[0m
+[0;32mI (671) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (675) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (679) wifi:Init static rx buffer num: 10[0m
+[0;32mI (683) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (688) wifi_init: rx ba win: 6[0m
+[0;32mI (691) wifi_init: tcpip mbox: 32[0m
+[0;32mI (695) wifi_init: udp mbox: 6[0m
+[0;32mI (698) wifi_init: tcp mbox: 6[0m
+[0;32mI (702) wifi_init: tcp tx win: 5760[0m
+[0;32mI (706) wifi_init: tcp rx win: 5760[0m
+[0;32mI (710) wifi_init: tcp mss: 1440[0m
+[0;32mI (714) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (719) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (725) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (733) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (816) wifi:mode : sta (20:e7:c8:68:95:7c)[0m
+[0;32mI (817) wifi:enable tsf[0m
+[0;32mI (820) WIFI_TIME: Connecting to Wi-Fi: Lighthouse[0m
+[0;32mI (835) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1[0m
+[0;32mI (836) wifi:state: init -> auth (b0)[0m
+[0;32mI (851) wifi:state: auth -> assoc (0)[0m
+[0;32mI (857) wifi:state: assoc -> run (10)[0m
+[0;32mI (917) wifi:connected with Lighthouse, aid = 3, channel 6, BW20, bssid = 2a:51:e3:e4:de:4b[0m
+[0;32mI (918) wifi:security: WPA2-PSK, phy: bgn, rssi: -24, cipher(pairwise:0x3, group:0x3), pmf:0[0m
+[0;32mI (925) wifi:pm start, type: 1[0m
+
+[0;32mI (926) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (955) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (1939) esp_netif_handlers: sta ip: 172.20.10.3, mask: 255.255.255.240, gw: 172.20.10.1[0m
+[0;32mI (1940) WIFI_TIME: Wi-Fi OK, IP: 172.20.10.3[0m
+[0;32mI (3699) wifi:<ba-add>idx:0 (ifx:0, 2a:51:e3:e4:de:4b), tid:0, ssn:3, winSize:64[0m
+[0;31mE (17194) WIFI_TIME: NTP: TIMEOUT, time not synced[0m
+[0;31mE (17194) WIFI_TIME: Skipping NTP because time sync failed[0m
+[0;32mI (17195) GSHEET: Google Sheet logging task started[0m
+[0;32mI (17200) gpio: GPIO[35]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (17264) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (17578) ACCESS: AS608 online, template capacity: 300[0m
+[0;32mI (17580) ACCESS: CAM UART1 framed RX started (GPIO32), buffer=18434[0m
+[0;32mI (17580) ACCESS: LD2410C presence=1[0m
+[0;32mI (17589) ACCESS: ============================================[0m
+[0;32mI (17591) ACCESS: SYSTEM READY.[0m
+[0;32mI (17594) ACCESS: ADMIN: * | A:next | B:back/delete | C:select | #:exit[0m
+[0;32mI (17602) ACCESS: ============================================[0m
+[0;32mI (17608) main_task: Returned from app_main()[0m
+[0;32mI (18009) ACCESS: CAM UART HANDSHAKE PASS[0m
+[0;32mI (18017) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:55:1[0m
+[0;32mI (18024) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (18031) ACCESS: CAM STATUS: FACE_SYNC_END:55:1[0m
+[0;32mI (18032) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (18038) ACCESS: CAM COMMAND ACK seq=1 cmd=PRESENCE:1[0m
+[0;32mI (18143) ACCESS: CAM STATUS: ATT_READY:91e41a1105571b01[0m
+[0;32mI (18143) ACCESS: ATT evidence capability ready[0m
+[0;32mI (25257) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:56:1[0m
+[0;32mI (25264) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (25271) ACCESS: CAM STATUS: FACE_SYNC_END:56:1[0m
+[0;32mI (25271) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (32119) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:57:1[0m
+[0;32mI (32126) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (32133) ACCESS: CAM STATUS: FACE_SYNC_END:57:1[0m
+[0;32mI (32133) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (40341) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:58:1[0m
+[0;32mI (40348) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (40355) ACCESS: CAM STATUS: FACE_SYNC_END:58:1[0m
+[0;32mI (40355) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (47393) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:59:1[0m
+[0;32mI (47400) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (47407) ACCESS: CAM STATUS: FACE_SYNC_END:59:1[0m
+[0;32mI (47408) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (54783) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:60:1[0m
+[0;32mI (54789) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (54797) ACCESS: CAM STATUS: FACE_SYNC_END:60:1[0m
+[0;32mI (54797) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (61551) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:61:1[0m
+[0;32mI (61552) ACCESS: CAM LINK stats pass=20 fail=0 duplicate=0[0m
+[0;32mI (61558) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (61565) ACCESS: CAM STATUS: FACE_SYNC_END:61:1[0m
+[0;32mI (61565) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (68899) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:62:1[0m
+[0;32mI (68906) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (68913) ACCESS: CAM STATUS: FACE_SYNC_END:62:1[0m
+[0;32mI (68914) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (76231) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:63:1[0m
+[0;32mI (76238) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (76246) ACCESS: CAM STATUS: FACE_SYNC_END:63:1[0m
+[0;32mI (76246) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (82862) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:64:1[0m
+[0;32mI (82869) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (82876) ACCESS: CAM STATUS: FACE_SYNC_END:64:1[0m
+[0;32mI (82876) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (90386) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:65:1[0m
+[0;32mI (90393) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (90400) ACCESS: CAM STATUS: FACE_SYNC_END:65:1[0m
+[0;32mI (90401) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (97340) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:66:1[0m
+[0;32mI (97347) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (97355) ACCESS: CAM STATUS: FACE_SYNC_END:66:1[0m
+[0;32mI (97355) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (105025) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:67:1[0m
+[0;32mI (105032) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (105039) ACCESS: CAM STATUS: FACE_SYNC_END:67:1[0m
+[0;32mI (105040) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (105040) ACCESS: CAM LINK stats pass=40 fail=0 duplicate=0[0m
+[0;32mI (111868) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:68:1[0m
+[0;32mI (111875) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (111882) ACCESS: CAM STATUS: FACE_SYNC_END:68:1[0m
+[0;32mI (111882) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (119064) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:69:1[0m
+[0;32mI (119071) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (119078) ACCESS: CAM STATUS: FACE_SYNC_END:69:1[0m
+[0;32mI (119078) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (125986) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:70:1[0m
+[0;32mI (125995) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (126003) ACCESS: CAM STATUS: FACE_SYNC_END:70:1[0m
+[0;32mI (126003) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (133220) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:71:1[0m
+[0;32mI (133227) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (133234) ACCESS: CAM STATUS: FACE_SYNC_END:71:1[0m
+[0;32mI (133234) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (140940) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:72:1[0m
+[0;32mI (140945) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (140955) ACCESS: CAM STATUS: FACE_SYNC_END:72:1[0m
+[0;32mI (140956) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (148076) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:73:1[0m
+[0;32mI (148083) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (148090) ACCESS: CAM STATUS: FACE_SYNC_END:73:1[0m
+[0;32mI (148090) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (156526) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:74:1[0m
+[0;32mI (156533) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (156533) ACCESS: CAM LINK stats pass=60 fail=0 duplicate=0[0m
+[0;32mI (156540) ACCESS: CAM STATUS: FACE_SYNC_END:74:1[0m
+[0;32mI (156540) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (166057) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:75:1[0m
+[0;32mI (166064) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (166071) ACCESS: CAM STATUS: FACE_SYNC_END:75:1[0m
+[0;32mI (166072) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (173012) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:76:1[0m
+[0;32mI (173019) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (173026) ACCESS: CAM STATUS: FACE_SYNC_END:76:1[0m
+[0;32mI (173027) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (179479) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:77:1[0m
+[0;32mI (179486) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (179493) ACCESS: CAM STATUS: FACE_SYNC_END:77:1[0m
+[0;32mI (179494) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (186855) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:78:1[0m
+[0;32mI (186862) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (186869) ACCESS: CAM STATUS: FACE_SYNC_END:78:1[0m
+[0;32mI (186870) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (193785) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:79:1[0m
+[0;32mI (193792) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (193799) ACCESS: CAM STATUS: FACE_SYNC_END:79:1[0m
+[0;32mI (193800) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (200984) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:80:1[0m
+[0;32mI (200992) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (200999) ACCESS: CAM STATUS: FACE_SYNC_END:80:1[0m
+[0;32mI (201000) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (207798) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:81:1[0m
+[0;32mI (207799) ACCESS: CAM LINK stats pass=80 fail=0 duplicate=0[0m
+[0;32mI (207806) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (207813) ACCESS: CAM STATUS: FACE_SYNC_END:81:1[0m
+[0;32mI (207814) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (214909) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:82:1[0m
+[0;32mI (214916) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (214923) ACCESS: CAM STATUS: FACE_SYNC_END:82:1[0m
+[0;32mI (214923) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (221937) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:83:1[0m
+[0;32mI (221944) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (221951) ACCESS: CAM STATUS: FACE_SYNC_END:83:1[0m
+[0;32mI (221952) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (229056) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:84:1[0m
+[0;32mI (229063) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (229070) ACCESS: CAM STATUS: FACE_SYNC_END:84:1[0m
+[0;32mI (229071) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (236180) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:85:1[0m
+[0;32mI (236189) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (236196) ACCESS: CAM STATUS: FACE_SYNC_END:85:1[0m
+[0;32mI (236197) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (243954) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:86:1[0m
+[0;32mI (243963) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (243970) ACCESS: CAM STATUS: FACE_SYNC_END:86:1[0m
+[0;32mI (243970) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (251948) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:87:1[0m
+[0;32mI (251955) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (251962) ACCESS: CAM STATUS: FACE_SYNC_END:87:1[0m
+[0;32mI (251962) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (251962) ACCESS: CAM LINK stats pass=100 fail=0 duplicate=0[0m
+[0;32mI (259643) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:88:1[0m
+[0;32mI (259650) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (259658) ACCESS: CAM STATUS: FACE_SYNC_END:88:1[0m
+[0;32mI (259659) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (266730) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:89:1[0m
+[0;32mI (266736) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (266744) ACCESS: CAM STATUS: FACE_SYNC_END:89:1[0m
+[0;32mI (266744) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (274229) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:90:1[0m
+[0;32mI (274237) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (274244) ACCESS: CAM STATUS: FACE_SYNC_END:90:1[0m
+[0;32mI (274244) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (281913) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:91:1[0m
+[0;32mI (281920) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (281927) ACCESS: CAM STATUS: FACE_SYNC_END:91:1[0m
+[0;32mI (281927) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (288237) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:92:1[0m
+[0;32mI (288244) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (288251) ACCESS: CAM STATUS: FACE_SYNC_END:92:1[0m
+[0;32mI (288251) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (295177) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:93:1[0m
+[0;32mI (295184) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (295191) ACCESS: CAM STATUS: FACE_SYNC_END:93:1[0m
+[0;32mI (295192) ACCESS: FACE ROSTER SYNC PASS count=1[0m
+[0;32mI (302566) ACCESS: CAM STATUS: FACE_SYNC_BEGIN:94:1[0m
+[0;32mI (302573) ACCESS: CAM STATUS: FACE_SYNC_ID:101[0m
+[0;32mI (302574) ACCESS: CAM LINK stats pass=120 fail=0 duplicate=0[0m
+[0;32mI (302580) ACCESS: CAM STATUS: FACE_SYNC_END:94:1[0m
+[0;32mI (302581) ACCESS: FACE ROSTER SYNC PASS count=1[0m
