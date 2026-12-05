@@ -44,7 +44,7 @@ static const char *TAG = "ACCESS";
 #define BUZZER_PIN          GPIO_NUM_5
 #define BUZZER_FREQ_HZ      4000
 #define BUZZER_DURATION_MS  60
-#define BUZZER_DUTY         256U  /* 25% at 10-bit resolution */
+#define BUZZER_DUTY         256U  /* 25% at 10-bit resolution */ //384U
 #define BUZZER_MODE         LEDC_LOW_SPEED_MODE
 #define BUZZER_TIMER        LEDC_TIMER_0
 #define BUZZER_CHANNEL      LEDC_CHANNEL_0
@@ -165,7 +165,7 @@ static const gpio_num_t rows[] = {
 };
 
 static const gpio_num_t cols[] = {
-    22, 25, 26, 27
+    22, 27, 26, 25
 };
 
 #define AS608_UART       UART_NUM_2
