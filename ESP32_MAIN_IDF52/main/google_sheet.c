@@ -9,6 +9,7 @@
 #include "freertos/queue.h"
 
 #include "esp_http_client.h"
+#include "esp_wifi.h"
 #include "esp_log.h"
 #include "esp_crt_bundle.h"
 
@@ -70,7 +71,16 @@ typedef struct {
     char event_id[GSHEET_EVENT_ID_LEN + 1];
 } gsheet_record_t;
 
-#define GSHEET_QUEUE_LEN   8
+/* 16 records (~2 KB) so scans made during a Wi-Fi outage or while one
+ * record is being retried still fit in the queue. */
+#define GSHEET_QUEUE_LEN   16
+
+/* Retry policy: 5 sends, waiting 2 s, 4 s, 8 s, 15 s between them. Time spent
+ * waiting for Wi-Fi to come back does not use up an attempt. */
+#define GSHEET_MAX_ATTEMPTS    5
+#define GSHEET_RETRY_FIRST_MS  2000
+#define GSHEET_RETRY_MAX_MS    15000
+#define GSHEET_WIFI_POLL_MS    1000
 #define GSHEET_TASK_STACK  12288  /* HTTPS/TLS + response buffers */
 #define GSHEET_TASK_PRIO   4
 
@@ -161,9 +171,15 @@ static bool gsheet_content_url(const char *url)
     return strncmp(url, prefix, sizeof(prefix) - 1) == 0;
 }
 
+typedef enum {
+    GSHEET_SEND_OK,        /* Google confirmed the row (or the EventID already existed) */
+    GSHEET_SEND_RETRY,     /* network/timeout/HTTP/busy: worth sending again */
+    GSHEET_SEND_REJECTED,  /* definitive answer: sending again cannot succeed */
+} gsheet_send_result_t;
+
 /* Executed ONLY by the dedicated HTTPS worker. A fresh HTTP handle per hop
  * prevents an old POST body/header from being carried into the GET. */
-static bool gsheet_http_send(const gsheet_record_t *rec)
+static gsheet_send_result_t gsheet_http_send(const gsheet_record_t *rec)
 {
     char id_esc[sizeof(rec->id) * 6];
     char method_esc[sizeof(rec->method) * 6];
@@ -174,7 +190,7 @@ static bool gsheet_http_send(const gsheet_record_t *rec)
         !gsheet_json_escape(rec->device, device_esc, sizeof(device_esc)) ||
         !gsheet_json_escape(GSHEET_TOKEN, token_esc, sizeof(token_esc))) {
         ESP_LOGE(TAG, "JSON escaping failed");
-        return false;
+        return GSHEET_SEND_REJECTED;
     }
 
     char post_body[sizeof(id_esc) + sizeof(method_esc) + sizeof(device_esc) +
@@ -184,13 +200,13 @@ static bool gsheet_http_send(const gsheet_record_t *rec)
         token_esc, id_esc, method_esc, device_esc, rec->event_id);
     if (body_len < 0 || body_len >= (int)sizeof(post_body)) {
         ESP_LOGE(TAG, "POST body truncated");
-        return false;
+        return GSHEET_SEND_REJECTED;
     }
 
     char resp_buf[GSHEET_RESP_BUF_SIZE];
     char url[GSHEET_LOCATION_BUF_SIZE];
     int url_len = snprintf(url, sizeof(url), "%s", GSHEET_URL);
-    if (url_len < 0 || url_len >= (int)sizeof(url)) return false;
+    if (url_len < 0 || url_len >= (int)sizeof(url)) return GSHEET_SEND_REJECTED;
     gsheet_resp_ctx_t ctx = { .buf = resp_buf };
     bool is_post = true;
 
@@ -213,7 +229,7 @@ static bool gsheet_http_send(const gsheet_record_t *rec)
         esp_http_client_handle_t client = esp_http_client_init(&config);
         if (!client) {
             ESP_LOGE(TAG, "esp_http_client_init failed");
-            return false;
+            return GSHEET_SEND_RETRY;
         }
         esp_err_t err = ESP_OK;
         if (is_post) {
@@ -227,15 +243,23 @@ static bool gsheet_http_send(const gsheet_record_t *rec)
         if (err != ESP_OK) {
             ESP_LOGE(TAG, "HTTP request failed (hop %d): %s; event=%s",
                      hop, esp_err_to_name(err), rec->event_id);
-            return false;
+            return GSHEET_SEND_RETRY;
         }
 
         if (status == 301 || status == 302 || status == 303 ||
             status == 307 || status == 308) {
-            if (hop == GSHEET_MAX_MANUAL_REDIRECTS || ctx.location_truncated ||
+            if (!ctx.location_truncated && ctx.location[0] &&
                 !gsheet_content_url(ctx.location)) {
-                ESP_LOGW(TAG, "Unexpected or excessive HTTP redirect: %d", status);
-                return false;
+                /* Login page or foreign host: deployment access is wrong,
+                 * retrying will not help. */
+                ESP_LOGW(TAG, "Unexpected HTTP redirect host (%d); check "
+                         "\"Who has access: Anyone\"", status);
+                return GSHEET_SEND_REJECTED;
+            }
+            if (hop == GSHEET_MAX_MANUAL_REDIRECTS || ctx.location_truncated ||
+                !ctx.location[0]) {
+                ESP_LOGW(TAG, "Bad or excessive HTTP redirect: %d", status);
+                return GSHEET_SEND_RETRY;
             }
             /* ContentService returns a response URL, not another write API.
              * GET only: do not send token or attendance body to that host. */
@@ -245,10 +269,21 @@ static bool gsheet_http_send(const gsheet_record_t *rec)
             continue;
         }
 
-        if (status != 200 || ctx.body_truncated || !gsheet_response_ok(resp_buf)) {
+        if (status != 200 || ctx.body_truncated) {
             ESP_LOGW(TAG, "Google Sheet response not confirmed: HTTP %d, event=%s",
                      status, rec->event_id);
-            return false;
+            return GSHEET_SEND_RETRY;
+        }
+        if (!gsheet_response_ok(resp_buf)) {
+            /* Apps Script answered with an error code. Only SERVER_BUSY
+             * (script lock held) is temporary; the others (unknown employee,
+             * wrong token, ...) would fail the same way again. */
+            if (strstr(resp_buf, "SERVER_BUSY")) {
+                ESP_LOGW(TAG, "Apps Script busy, will retry: event=%s", rec->event_id);
+                return GSHEET_SEND_RETRY;
+            }
+            ESP_LOGE(TAG, "Google Sheet rejected record: %s", resp_buf);
+            return GSHEET_SEND_REJECTED;
         }
         if (rec->event_id[0]) {
             char expected[GSHEET_EVENT_ID_LEN + 16];
@@ -256,25 +291,78 @@ static bool gsheet_http_send(const gsheet_record_t *rec)
             if (!strstr(resp_buf, expected)) {
                 ESP_LOGW(TAG, "Write acknowledged but EventID not echoed; check Code.gs: %s",
                          rec->event_id);
-                return false;
+                return GSHEET_SEND_REJECTED;
             }
         }
         ESP_LOGI(TAG, "Logged to Google Sheet: id=%s method=%s event=%s",
                  rec->id, rec->method, rec->event_id);
-        return true;
+        return GSHEET_SEND_OK;
     }
-    return false;
+    return GSHEET_SEND_RETRY;
 }
 
 /* The only task in this file that ever touches the network. 12 KB stack,
  * created once by google_sheet_init(). */
+static bool gsheet_wifi_up(void)
+{
+    wifi_ap_record_t ap;
+    return esp_wifi_sta_get_ap_info(&ap) == ESP_OK;
+}
+
+/* Blocks this worker (never the caller) until the station is associated.
+ * Records keep waiting in the queue meanwhile, so a scan made while Wi-Fi is
+ * down is sent as soon as it comes back instead of being lost. */
+static void gsheet_wait_wifi(const gsheet_record_t *rec)
+{
+    int waited_ms = 0;
+    while (!gsheet_wifi_up()) {
+        if (waited_ms % 30000 == 0) {
+            ESP_LOGW(TAG, "Waiting for Wi-Fi before sending id=%s event=%s",
+                     rec->id, rec->event_id);
+        }
+        vTaskDelay(pdMS_TO_TICKS(GSHEET_WIFI_POLL_MS));
+        waited_ms += GSHEET_WIFI_POLL_MS;
+    }
+}
+
+static void gsheet_send_with_retry(const gsheet_record_t *rec)
+{
+    /* A resend is only safe when the server can recognise it: with an
+     * EventID, Code.gs returns the existing row instead of adding a second
+     * one (e.g. when the first POST was written but its reply timed out).
+     * Legacy records without EventID are sent once, as before. */
+    const int attempts = rec->event_id[0] ? GSHEET_MAX_ATTEMPTS : 1;
+    int delay_ms = GSHEET_RETRY_FIRST_MS;
+
+    for (int attempt = 1; attempt <= attempts; ++attempt) {
+        gsheet_wait_wifi(rec);
+
+        gsheet_send_result_t r = gsheet_http_send(rec);
+        if (r == GSHEET_SEND_OK) return;
+        if (r == GSHEET_SEND_REJECTED) {
+            ESP_LOGE(TAG, "Not retrying id=%s event=%s (rejected)",
+                     rec->id, rec->event_id);
+            return;
+        }
+        if (attempt < attempts) {
+            ESP_LOGW(TAG, "Send failed (attempt %d/%d), retry in %d ms: event=%s",
+                     attempt, attempts, delay_ms, rec->event_id);
+            vTaskDelay(pdMS_TO_TICKS(delay_ms));
+            delay_ms *= 2;
+            if (delay_ms > GSHEET_RETRY_MAX_MS) delay_ms = GSHEET_RETRY_MAX_MS;
+        }
+    }
+    ESP_LOGE(TAG, "GIVING UP after %d attempts: id=%s method=%s event=%s",
+             attempts, rec->id, rec->method, rec->event_id);
+}
+
 static void gsheet_task(void *arg)
 {
     (void)arg;
     gsheet_record_t rec;
     for (;;) {
         if (xQueueReceive(s_gsheet_queue, &rec, portMAX_DELAY) == pdTRUE) {
-            (void)gsheet_http_send(&rec);
+            gsheet_send_with_retry(&rec);
         }
     }
 }
