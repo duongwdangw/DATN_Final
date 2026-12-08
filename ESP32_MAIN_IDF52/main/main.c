@@ -44,7 +44,7 @@ static const char *TAG = "ACCESS";
 #define BUZZER_PIN          GPIO_NUM_5
 #define BUZZER_FREQ_HZ      4000
 #define BUZZER_DURATION_MS  60
-#define BUZZER_DUTY         256U  /* 25% at 10-bit resolution */
+#define BUZZER_DUTY         512U  /* 25% at 10-bit resolution */
 #define BUZZER_MODE         LEDC_LOW_SPEED_MODE
 #define BUZZER_TIMER        LEDC_TIMER_0
 #define BUZZER_CHANNEL      LEDC_CHANNEL_0
@@ -149,8 +149,8 @@ static inline void buzzer_notify_success(void) {}
 #define PIN_MISO         19
 #define PIN_RC522_CS     21
 
-#define PIN_AS608_RX     16
-#define PIN_AS608_TX     17
+#define PIN_AS608_RX     17
+#define PIN_AS608_TX     16
 
 #define PIN_CAM_RX       32
 #define PIN_CAM_TX       33
@@ -165,7 +165,7 @@ static const gpio_num_t rows[] = {
 };
 
 static const gpio_num_t cols[] = {
-    22, 25, 26, 27
+    22, 27, 26, 25
 };
 
 #define AS608_UART       UART_NUM_2

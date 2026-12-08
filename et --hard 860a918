@@ -1,0 +1,17 @@
+* [33m860a918[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;32mbackup[m[33m)[m fix gui anh len web server
+* [33maf879bf[m fix real time
+[31m|[m * [33m38e0713[m[33m ([m[1;31morigin/fix_keypad[m[33m, [m[1;32mfix_keypad[m[33m)[m fix keypad
+[31m|[m * [33m4258a3b[m test
+[31m|[m[31m/[m  
+* [33mad6a109[m fix cam + web co them anh rfid + as608
+* [33m6938408[m sua lai html co logo
+* [33mb8247d3[m update kha nang nhan dien cam 24/11
+[32m|[m *[35m-[m[35m.[m   [33m20c7e90[m[33m ([m[1;35mrefs/stash[m[33m)[m WIP on feature/rfid-snapshot-v6: 31d2a9b V6 - RFID Snapshot
+[32m|[m [33m|[m[34m\[m [35m\[m  
+[32m|[m [33m|[m [34m|[m * [33md50df3b[m untracked files on feature/rfid-snapshot-v6: 31d2a9b V6 - RFID Snapshot
+[32m|[m [33m|[m * [33md68b2d0[m index on feature/rfid-snapshot-v6: 31d2a9b V6 - RFID Snapshot
+[32m|[m [33m|[m[33m/[m  
+[32m|[m * [33m31d2a9b[m[33m ([m[1;32mfeature/rfid-snapshot-v6[m[33m)[m V6 - RFID Snapshot
+[32m|[m[32m/[m  
+* [33mf9147c5[m code hoat dong kha on 15/11/2026
+* [33mf734c2d[m continue
