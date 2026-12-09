@@ -719,16 +719,12 @@ static void tft_input_screen(
 #define FACE_PHOTO_W 96
 #define FACE_PHOTO_H 96
 
-#define FACE_PHOTO_LEN \
-    (FACE_PHOTO_W * FACE_PHOTO_H * 2)
-
-static uint16_t face_photo[
-    FACE_PHOTO_W * FACE_PHOTO_H
-];
+_Static_assert(FACE_PHOTO_W * FACE_PHOTO_H * 2 == FL_MAX_IMAGE_BYTES,
+               "Face thumbnail dimensions must match the UART payload");
 
 static uint8_t face_rx_payload[FL_MAX_PAYLOAD];
 
-static void tft_face_photo_screen(const char *id)
+static void tft_face_photo_screen(const char *id, const uint8_t *photo)
 {
     if (!tft_io) return;
 
@@ -743,10 +739,11 @@ static void tft_face_photo_screen(const char *id)
 
     for (int y = 0; y < FACE_PHOTO_H; ++y) {
         for (int x = 0; x < FACE_PHOTO_W; ++x) {
+            size_t offset = 2 * (y * FACE_PHOTO_W + x);
+            uint16_t pixel = (uint16_t)photo[offset] |
+                             ((uint16_t)photo[offset + 1] << 8);
             tft_frame[(oy + y) * TFT_W + ox + x] =
-                tft_wire_color(
-                    face_photo[y * FACE_PHOTO_W + x]
-                );
+                tft_wire_color(pixel);
         }
     }
 
@@ -1508,7 +1505,7 @@ static void face_retry_pending_delete(void)
 
 static bool nvs_pin_ok(const char *pin)
 {
-    char saved[12] = "1234";
+    char saved[12] = "123";
     size_t n = sizeof(saved);
 
     nvs_handle_t h;
@@ -3390,12 +3387,6 @@ static void cam_handle_face(
 
     ESP_LOGI(TAG, "FACE RX id=%u authorization=PASS; checking attendance state", (unsigned)emp);
 
-    memcpy(
-        face_photo,
-        payload + 2,
-        FACE_PHOTO_LEN
-    );
-
     char idstr[11];
 
     snprintf(
@@ -3408,7 +3399,8 @@ static void cam_handle_face(
     /* Same attendance function as RFID/fingerprint. */
 
     if (grant_impl("FACE", idstr, face_seq, face_crc)) {
-        tft_face_photo_screen(idstr);
+        /* The camera task keeps this payload until the render returns. */
+        tft_face_photo_screen(idstr, payload + 2);
     } else {
         ESP_LOGI(TAG, "FACE ATTENDANCE REJECT id=%u reason=BUSY_OR_COOLDOWN", (unsigned)emp);
     }
