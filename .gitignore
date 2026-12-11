@@ -1,1 +1,70 @@
+# ==========================================================
+# Build output
+# ==========================================================
 build/
+
+# ==========================================================
+# DỮ LIỆU SINH TRẮC HỌC & DỮ LIỆU CÁ NHÂN - KHÔNG BAO GIỜ COMMIT
+# (Nghị định 13/2023/NĐ-CP: dữ liệu sinh trắc học là dữ liệu cá nhân nhạy cảm)
+# ==========================================================
+
+# Thư mục dữ liệu của laptop server: gallery.npz (vector khuôn mặt),
+# people.json, photos/ (ảnh đăng ký), attendance_photos/ (ảnh minh chứng), enroll_tmp/
+**/LAPTOP_SERVER/data/
+**/data/
+
+# Vector đặc trưng / embedding khuôn mặt
+*.npz
+*.npy
+*.pkl
+*.pickle
+*.embedding
+*.emb
+
+# Ảnh chụp người (đăng ký, chấm công, minh chứng RFID/vân tay)
+**/photos/
+**/attendance_photos/
+**/enroll_tmp/
+**/RFID_PROOFS/
+**/FINGER_PROOFS/
+**/*_PROOFS/
+*.jpg
+*.jpeg
+*.bmp
+*.pgm
+*.ppm
+# Ngoại lệ: ảnh mẫu của thư viện esp32-camera (không phải ảnh người thật)
+!**/managed_components/**/test/pictures/*.jpeg
+
+# Mẫu vân tay (template AS608) và dump NVS/flash chứa nhân viên, UID thẻ, mẫu khuôn mặt
+*.fpt
+*.tpl
+*.template
+*.nvs
+nvs_dump*
+flash_dump*
+*_dump.bin
+*.csv
+
+# Cấu hình chứa token, mật khẩu Wi-Fi, URL Apps Script thật
+**/LAPTOP_SERVER/config.json
+.env
+*.env
+secrets*
+credentials*.json
+
+# Mô hình AI tải về (lớn, tải lại được)
+**/LAPTOP_SERVER/models/
+*.onnx
+
+# Log thiết bị (có thể chứa ID, UID thẻ, tên nhân viên)
+*.log
+log.txt
+
+# ==========================================================
+# Python / công cụ
+# ==========================================================
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

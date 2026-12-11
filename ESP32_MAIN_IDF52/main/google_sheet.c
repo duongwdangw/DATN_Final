@@ -9,6 +9,7 @@
 #include "freertos/queue.h"
 
 #include "esp_http_client.h"
+#include "esp_heap_caps.h"
 #include "esp_wifi.h"
 #include "esp_log.h"
 #include "esp_crt_bundle.h"
@@ -332,12 +333,22 @@ static void gsheet_send_with_retry(const gsheet_record_t *rec)
      * one (e.g. when the first POST was written but its reply timed out).
      * Legacy records without EventID are sent once, as before. */
     const int attempts = rec->event_id[0] ? GSHEET_MAX_ATTEMPTS : 1;
+    const uint32_t heap_caps = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
     int delay_ms = GSHEET_RETRY_FIRST_MS;
 
     for (int attempt = 1; attempt <= attempts; ++attempt) {
         gsheet_wait_wifi(rec);
 
+        multi_heap_info_t heap_before, heap_after;
+        heap_caps_get_info(&heap_before, heap_caps);
         gsheet_send_result_t r = gsheet_http_send(rec);
+        heap_caps_get_info(&heap_after, heap_caps);
+        ESP_LOGI(TAG, "HTTPS heap (bytes) event=%s attempt=%d free=%zu->%zu "
+                 "largest=%zu->%zu min_since_boot=%zu",
+                 rec->event_id, attempt, heap_before.total_free_bytes,
+                 heap_after.total_free_bytes, heap_before.largest_free_block,
+                 heap_after.largest_free_block, heap_after.minimum_free_bytes);
+
         if (r == GSHEET_SEND_OK) return;
         if (r == GSHEET_SEND_REJECTED) {
             ESP_LOGE(TAG, "Not retrying id=%s event=%s (rejected)",
